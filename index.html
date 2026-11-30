@@ -4805,6 +4805,12 @@ function makharijPage(){setTab("quran");head("tajweed");const L=tr(TAJWEED.find(
 
 // ---------- hubs ----------
 const IC={
+moon:`<svg viewBox="0 0 30 30" fill="none" stroke="var(--pri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3v3M11 6h8l1 3H10z"/><path d="M10 9c-2 3-2 9 0 12h10c2-3 2-9 0-12"/><path d="M15 12c-1.5 1.5-1.5 4 0 6 1.5-2 1.5-4.5 0-6z" fill="var(--pri)"/><path d="M11 21l-1 3h10l-1-3"/></svg>`,
+med:`<svg viewBox="0 0 30 30" fill="none" stroke="var(--pri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24c0-9 5-15 15-17-1 10-6 16-15 17z"/><path d="M8 24l9-10"/></svg>`,
+lamp:`<svg viewBox="0 0 30 30" fill="none" stroke="var(--pri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 1 10 0c0 2.5-2 3.8-2 6h-6c0-2.2-2-3.5-2-6z"/><path d="M12 22h6M13 25h4M15 4v2M7 9l1.5 1M23 9l-1.5 1"/></svg>`,
+flower:`<svg viewBox="0 0 30 30" fill="none" stroke="var(--pri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="13" r="2.5"/><path d="M15 10.5c-2-4 2-6 0-6s2 2 0 6M17.5 13c4-2 6 2 6 0s-2 2-6 0M15 15.5c2 4-2 6 0 6M12.5 13c-4 2-6-2-6 0s2-2 6 0"/><path d="M15 21v5"/></svg>`,
+route:`<svg viewBox="0 0 30 30" fill="none" stroke="var(--pri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24h6v-5a3 3 0 0 1 6 0v5h-6"/><path d="M8 19v-3M22 12a3 3 0 1 0-.01 0z"/><path d="M22 15v4M11 7c4 0 6 1 9 3" stroke-dasharray="1.5 2.5"/><circle cx="8" cy="7" r="1.5"/></svg>`,
+science:`<svg viewBox="0 0 30 30" fill="none" stroke="var(--pri)" stroke-width="1.8" stroke-linecap="round"><circle cx="15" cy="16" r="9"/><circle cx="15" cy="16" r="4.5"/><path d="M15 4v3M6 16h18M15 16l5.5-5.5"/><circle cx="15" cy="16" r="1.3" fill="var(--pri)"/><path d="M13 4h4"/></svg>`,
 basics:`<svg viewBox="0 0 30 30"><text x="15" y="22" text-anchor="middle" font-size="18" font-family="Amiri" fill="var(--pri)">أ ب</text></svg>`,
 taj:`<svg viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20l7-5 7 5M12 15V10M6 6.5c2 0 4 1 6 3 2-2 4-3 6-3v4c-2 0-4 1-6 3-2-2-4-3-6-3z"/></svg>`,
 juz:`<svg viewBox="0 0 30 30"><text x="15" y="21" text-anchor="middle" font-size="15" font-family="Amiri" fill="var(--lilac-d)">٣٠</text></svg>`,
@@ -5221,23 +5227,23 @@ const ACADS=[
 ["quran","Quran & Tajweed","#2563EB","#7C3AED","taj",[["basics","basics"],["tajweed","tajH"],["game-detective","playDet"],["makharij","letterMap"],["says","says"]],0,"tajbook"],
 ["juz","Juz Amma","#A855F7","#EC4899","juz",[["juz","juz"],["kursi","kursi"]],0],
 ["prophets","Prophet Stories","#7C3AED","#C026D3","stories",[["stories","wStories"],["story-seerah","seerah"]],0],
-["seerah","Seerah","#4F46E5","#6D28D9","star",[["story-seerah","seerah"],["game-timeline","gTimeline"]],0],
+["seerah","Seerah","#4F46E5","#6D28D9","route",[["story-seerah","seerah"],["game-timeline","gTimeline"]],0],
 ["dict","Arabic Dictionary","#2EC4F1","#2F80ED","basics",[],0],
 ["phrases","Islamic Phrases","#EC4899","#6366F1","says",[["game-phrase","gPhrase"],["kalimas","kalimas"]],0],
 ["kalimas","6 Kalimas","#7C3AED","#2563EB","kalimas",[["kalimas","kalimas"]],0],
 ["family","Family of Prophet Muhammad","#0EA5E9","#6366F1","heart",[],0],
 ["sahabah","Sahabah","#4F46E5","#9333EA","pillars",[],0],
-["women","Women of Islam","#F472B6","#A855F7","star",[],0],
+["women","Women of Islam","#F472B6","#A855F7","flower",[],0],
 ["ifk","Islam for Kids","#4F46E5","#EC4899","deen",[["deen","wDeen"],["pillars","pillars"],["iman","iman"]],0],
 ["salah","Salah","#06B6D4","#3B82F6","salah",[["wudu","wudu"],["pray","salahG"]],0],
 ["duas","Duas & Adhkar","#8B5CF6","#6366F1","duas",[["duas","duas"],["kalimas","kalimas"]],0],
 ["names","99 Names of Allah","#4F46E5","#DB2777","names",[["names","names"],["names-quiz","namesQuiz"]],0],
 ["manners","Islamic Manners","#F472B6","#FB923C","adab",[["adab","adab"],["deeds","deeds"]],0],
-["medicine","Islamic Medicine","#0EA5E9","#8B5CF6","heart",[],0],
-["wisdom","Daily Wisdom","#6366F1","#0EA5E9","says",[["hadith","hadithH"]],0],
+["medicine","Islamic Medicine","#0EA5E9","#8B5CF6","med",[],0],
+["wisdom","Daily Wisdom","#6366F1","#0EA5E9","lamp",[["hadith","hadithH"]],0],
 ["hajj","Hajj & Umrah","#7C3AED","#4F46E5","hajj",[["hajj-steps","hajjSteps"],["pillar-hajj","pillars"]],1],
-["ramadan","Ramadan","#7C3AED","#DB2777","star",[["pillar-sawm","pillars"]],1],
-["scientists","Muslim Scientists","#2563EB","#06B6D4","basics",[],1],
+["ramadan","Ramadan","#7C3AED","#DB2777","moon",[["pillar-sawm","pillars"]],1],
+["scientists","Muslim Scientists","#2563EB","#06B6D4","science",[],1],
 ["calendar","Islamic Calendar","#6366F1","#0EA5E9","cal",[["calendar","cal"]],1]];
 const ACAD=id=>ACADS.find(a=>a[0]==id);
 let ADATA=null;
