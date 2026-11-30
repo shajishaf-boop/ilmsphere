@@ -1237,31 +1237,7 @@ langName:"हिन्दी"}};
 const LANGS=[["en","EN","en-IN"],["ta","த","ta-IN"],["hi","हि","hi-IN"]];
 const AS={en:" (AS)",ta:" (அலை)",hi:" (अ.)"};
 
-const PROPHETS=[{"id":"adam","ar":"آدَم","en":"Adam","sym":"tree","hue":150},
-{"id":"idris","ar":"إِدْرِيس","en":"Enoch","sym":"book","hue":200},
-{"id":"nuh","ar":"نُوح","en":"Noah","sym":"ark","hue":205},
-{"id":"hud","ar":"هُود","en":"Hud","sym":"wind","hue":30},
-{"id":"salih","ar":"صَالِح","en":"Salih","sym":"camel","hue":15},
-{"id":"ibrahim","ar":"إِبْرَاهِيم","en":"Abraham","sym":"fire","hue":25},
-{"id":"lut","ar":"لُوط","en":"Lot","sym":"night","hue":265},
-{"id":"ismail","ar":"إِسْمَاعِيل","en":"Ishmael","sym":"kaaba","hue":40},
-{"id":"ishaq","ar":"إِسْحَاق","en":"Isaac","sym":"tent","hue":95},
-{"id":"yaqub","ar":"يَعْقُوب","en":"Jacob","sym":"well","hue":180},
-{"id":"yusuf","ar":"يُوسُف","en":"Joseph","sym":"dream","hue":230},
-{"id":"ayyub","ar":"أَيُّوب","en":"Job","sym":"spring","hue":170},
-{"id":"shuayb","ar":"شُعَيْب","en":"Jethro","sym":"scale","hue":55},
-{"id":"musa","ar":"مُوسَى","en":"Moses","sym":"sea","hue":210},
-{"id":"harun","ar":"هَارُون","en":"Aaron","sym":"mountain","hue":280},
-{"id":"dhulkifl","ar":"ذُو الْكِفْل","en":"Dhul-Kifl","sym":"lantern","hue":45},
-{"id":"dawud","ar":"دَاوُود","en":"David","sym":"shield","hue":0},
-{"id":"sulaiman","ar":"سُلَيْمَان","en":"Solomon","sym":"bird","hue":120},
-{"id":"ilyas","ar":"إِلْيَاس","en":"Elijah","sym":"rain","hue":190},
-{"id":"alyasa","ar":"الْيَسَع","en":"Elisha","sym":"tree","hue":140},
-{"id":"yunus","ar":"يُونُس","en":"Jonah","sym":"fish","hue":195},
-{"id":"zakariya","ar":"زَكَرِيَّا","en":"Zechariah","sym":"lamp","hue":35},
-{"id":"yahya","ar":"يَحْيَى","en":"John","sym":"book","hue":160},
-{"id":"isa","ar":"عِيسَى","en":"Jesus","sym":"palm","hue":100},
-{"id":"muhammad","ar":"مُحَمَّد","en":"Muhammad","sym":"cave","hue":145,"pbuh":true}];
+const PROPHETS=[{"id":"adam","ar":"آدَم","en":"Adam","sym":"tree","hue":150},{"id":"idris","ar":"إِدْرِيس","en":"Enoch","sym":"book","hue":200},{"id":"nuh","ar":"نُوح","en":"Noah","sym":"ark","hue":205},{"id":"hud","ar":"هُود","en":"Hud","sym":"wind","hue":30},{"id":"salih","ar":"صَالِح","en":"Salih","sym":"camel","hue":15},{"id":"ibrahim","ar":"إِبْرَاهِيم","en":"Abraham","sym":"fire","hue":25},{"id":"ismail","ar":"إِسْمَاعِيل","en":"Ishmael","sym":"kaaba","hue":40},{"id":"ishaq","ar":"إِسْحَاق","en":"Isaac","sym":"tent","hue":95},{"id":"lut","ar":"لُوط","en":"Lot","sym":"night","hue":265},{"id":"yaqub","ar":"يَعْقُوب","en":"Jacob","sym":"well","hue":180},{"id":"yusuf","ar":"يُوسُف","en":"Joseph","sym":"dream","hue":230},{"id":"ayyub","ar":"أَيُّوب","en":"Job","sym":"spring","hue":170},{"id":"shuayb","ar":"شُعَيْب","en":"Jethro","sym":"scale","hue":55},{"id":"musa","ar":"مُوسَى","en":"Moses","sym":"sea","hue":210},{"id":"harun","ar":"هَارُون","en":"Aaron","sym":"mountain","hue":280},{"id":"dhulkifl","ar":"ذُو الْكِفْل","en":"Dhul-Kifl","sym":"lantern","hue":45},{"id":"dawud","ar":"دَاوُود","en":"David","sym":"shield","hue":0},{"id":"sulaiman","ar":"سُلَيْمَان","en":"Solomon","sym":"bird","hue":120},{"id":"ilyas","ar":"إِلْيَاس","en":"Elijah","sym":"rain","hue":190},{"id":"alyasa","ar":"الْيَسَع","en":"Elisha","sym":"tree","hue":140},{"id":"yunus","ar":"يُونُس","en":"Jonah","sym":"fish","hue":195},{"id":"zakariya","ar":"زَكَرِيَّا","en":"Zechariah","sym":"lamp","hue":35},{"id":"yahya","ar":"يَحْيَى","en":"John","sym":"book","hue":160},{"id":"isa","ar":"عِيسَى","en":"Jesus","sym":"palm","hue":100},{"id":"muhammad","ar":"مُحَمَّد","en":"Muhammad","sym":"cave","hue":145,"pbuh":true}];
 
 // Each page: [text, source]. Source = Qur'an surah:ayah, "Bukhari"/"Muslim" for hadith, "trad" for traditional narration.
 const ST={};ST.en={
@@ -6150,6 +6126,11 @@ function wbwSheet(n,a){const s=JUZ.find(x=>x.n==n);if(!s)return;const v=s.v.find
  const b=document.createElement("button");b.className="tg";b.id="wbwb";b.textContent="🔤 "+t("wbwH");row.prepend(b);
  b.onclick=()=>{const sub=document.querySelector(".memc .ctl .sub");const i=sub?parseInt(sub.textContent):1;const s=JUZ.find(x=>x.n==+m[1]);wbwSheet(+m[1],s?s.v[(i||1)-1].a:1)}};
  const ob=new MutationObserver(addW);const st=()=>{const v=document.getElementById("view");if(v)ob.observe(v,{childList:true,subtree:true});else setTimeout(st,300)};st()}
+// ---------- lessons were put in time order: move saved progress with them ----------
+{const MAP={prophets:[0,1,2,3,4,5,6,7,8,9,10,11,13,14,16,25,15,12,17,18,19,20,21,22,23,24,26,27,28,29,30],family:[1,2,0,3,5,6,4,7,8,9,10,11,12],women:[0,3,4,7,1,2,5,6,8]};
+ const mv=o=>{if(!o)return o;const n={};for(const k in o){const m=k.match(/^c-(prophets|family|women)-(\d+)$/);n[m&&MAP[m[1]][+m[2]]!==undefined?`c-${m[1]}-${MAP[m[1]][+m[2]]}`:k]=o[k]}return n};
+ const mvL=L=>{if(L&&L.r){const m=String(L.r).match(/^rd-(prophets|family|women)-(\d+)$/);if(m&&MAP[m[1]][+m[2]]!==undefined)L.r=`rd-${m[1]}-${MAP[m[1]][+m[2]]}`}return L};
+ const _ld=load;load=function(d){const need=d&&d.best?!d.ord1:!S.ord1;_ld(d);if(need){S.best=mv(S.best);mvL(S.last);if(S.pd)for(const id in S.pd){const p=S.pd[id];if(p){p.best=mv(p.best);mvL(p.last)}}}S.ord1=1}}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
