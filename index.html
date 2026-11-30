@@ -1141,6 +1141,7 @@ body.th-mild header,body.th-mild nav.tabs{background:color-mix(in srgb,var(--bg)
 .mktip{position:absolute;z-index:90;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#1E1B4B;color:#fff;box-shadow:0 10px 28px rgba(30,27,75,.35);pointer-events:none;max-width:280px;animation:up .18s}
 .mktip .ar{font-size:34px;line-height:1;color:#C4B5FD}.mktip small{display:block;font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.04em}.mktip b{display:block;font-size:15px;line-height:1.3}
 .qt,.mtx,.mushaf{cursor:pointer}
+.mktip{max-width:300px}.mksf{margin-top:6px}.mksf span{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.mksf i{font-style:normal;font-family:Amiri,serif;font-size:14px;background:rgba(255,255,255,.14);border-radius:8px;padding:1px 7px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IlmSphere"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#6D28D9"></head>
 <body>
@@ -6233,8 +6234,10 @@ window.shareApp=shareApp;
   bar.querySelector("#rbP").onclick=()=>{const A=AUD;const b=bar.querySelector("#rbP");if(A.paused){A.play().catch(()=>{});b.innerHTML=I.pause||"❚❚";bar.classList.remove("paused");bar.querySelector("b").textContent=t("rbOn")}else{A.pause();b.innerHTML=PLAYI;bar.classList.add("paused");bar.querySelector("b").textContent=t("rbPaused")}};
   bar.querySelector("#rbS").onclick=()=>{const cb=doneCb;doneCb=null;stop();hide();try{cb&&cb()}catch(e){}}};
  recite=function(list,rep,onAyah,onDone){if(list&&list.nb)return _rc3(list,rep,onAyah,onDone);
-  show();const tk=++myTok;doneCb=onDone;
-  return _rc3(list,rep,(x)=>{try{const el=bar&&bar.querySelector("#rbA");if(el)el.textContent=x&&x[1]?t("ayahN")+" "+x[1]:t("bsmL")}catch(e){}onAyah&&onAyah(x)},()=>{if(tk==myTok){hide();doneCb=null}onDone&&onDone()})};
+  show();const tk=++myTok;doneCb=onDone;inRec=true;
+  try{return _rc3(list,rep,(x)=>{try{const el=bar&&bar.querySelector("#rbA");if(el)el.textContent=x&&x[1]?t("ayahN")+" "+x[1]:t("bsmL")}catch(e){}onAyah&&onAyah(x)},()=>{if(tk==myTok){hide();doneCb=null}onDone&&onDone()})}finally{inRec=false}};
+ // anything else that stops the sound (a tajweed tap, a story voice) also closes the bar and resets the Play button
+ let inRec=false;const _st=stop;stop=function(){_st.apply(this,arguments);if(!inRec&&bar){const cb=doneCb;doneCb=null;hide();try{cb&&cb()}catch(e){}}};
  window.addEventListener("hashchange",()=>{if(bar){stop();hide();doneCb=null}})}
 // ---------- Makharij: clearer name, full 17-point list, tap a letter to hear it, links from Juz Amma ----------
 {const sayL=l=>{const m={"ا":"بَا","و":"بُو","ي":"بِي","ء":"أَ"};sayAr(m[l]||("أَ"+l+"ْ"))};
@@ -6262,10 +6265,26 @@ window.shareApp=shareApp;
   const ch=NORM[raw]||raw;let k=j+1,marks="";while(k<tx.length&&DIA.test(tx[k]))marks+=tx[k++];const prev=tx.slice(Math.max(0,j-3),j);
   const madd=ch=="ا"||(ch=="و"&&!/[َ-ِّ]/.test(marks)&&/ُ/.test(prev))||(ch=="ي"&&!/[َ-ِّ]/.test(marks)&&/ِ/.test(prev));
   const P=findPt(ch,madd);if(!P)return;hide();
-  tip=document.createElement("div");tip.className="mktip";tip.innerHTML=`<span class="ar">${raw}</span><span><small>${t("mkTitle").split(":")[0]}</small><b>${esc(P[0].replace(/^\d+\.\s*/,""))}</b></span>`;document.body.appendChild(tip);
+  tip=document.createElement("div");tip.className="mktip";tip.dataset.madd=madd?"1":"";tip.innerHTML=`<span class="ar">${raw}</span><span><small>${({en:"Makhraj",ta:"மக்ரஜ் (ஒலிக்கும் இடம்)",hi:"मख़रज (बोलने की जगह)"})[S.lang]||"Makhraj"}</small><b>${esc(P[0].replace(/^\d+\.\s*/,""))}</b></span>`;document.body.appendChild(tip);
   const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX-r.width/2))+"px";tip.style.top=Math.max(8,e.clientY-r.height-18+scrollY)+"px";
   clearTimeout(tip._t);tip._t=setTimeout(hide,4000)},true);
  window.addEventListener("hashchange",hide);document.addEventListener("scroll",hide,{passive:true})}
+// ---------- in the Mushaf, a tap on a word shows its rule or makhraj; only the ayah number plays the ayah ----------
+{const fix=()=>{document.querySelectorAll(".mtx .ayah[data-pa]").forEach(el=>{if(el._pf)return;const f=el.onclick;if(!f)return;el._pf=1;el.onclick=function(e){if(e&&e.target&&e.target.closest(".an"))return f.call(this,e)}})};
+ new MutationObserver(fix).observe(document.getElementById("view"),{childList:true,subtree:true})}
+// ---------- sifat (qualities) of each letter, shown with its makhraj ----------
+window.SIFAT=(function(){const has=(set,ch)=>set.includes(ch);
+ return function(ch,isMadd){if(ch=="ا"||isMadd)return ["الجهر","الرخاوة","الاستفال","الانفتاح","الإصمات"];
+  const o=[];o.push(has("فحثهشخصسكت",ch)?"الهمس":"الجهر");o.push(has("ءجدقطبكت",ch)?"الشدة":has("لنعمر",ch)?"التوسط":"الرخاوة");
+  o.push(has("خصضغطقظ",ch)?"الاستعلاء":"الاستفال");o.push(has("صضطظ",ch)?"الإطباق":"الانفتاح");o.push(has("فرمنلب",ch)?"الإذلاق":"الإصمات");
+  if(has("صزس",ch))o.push("الصفير");if(has("قطبجد",ch))o.push("القلقلة");if(has("لر",ch))o.push("الانحراف");if(ch=="ر")o.push("التكرير");if(ch=="ش")o.push("التفشي");if(ch=="ض")o.push("الاستطالة");if(has("نم",ch))o.push("الغنة");
+  return o}})();
+{const L={en:"Sifat",ta:"ஸிஃபாத் (பண்புகள்)",hi:"सिफ़ात (गुण)"};
+ new MutationObserver(()=>{const tip=document.querySelector(".mktip:not([data-sf])");if(!tip)return;tip.dataset.sf=1;const ch0=tip.querySelector(".ar");if(!ch0)return;
+  const raw=ch0.textContent;const N={"أ":"ء","إ":"ء","ؤ":"ء","ئ":"ء","آ":"ا","ى":"ي","ة":"ت"};const ch=N[raw]||raw;const madd=tip.dataset.madd=="1";
+  const sf=SIFAT(ch,madd);const d=document.createElement("div");d.className="mksf";d.innerHTML=`<small>${L[S.lang]||L.en}</small><span dir="rtl">${sf.map(x=>`<i>${x}</i>`).join("")}</span>`;tip.querySelector("span:last-child").appendChild(d);
+  clearTimeout(tip._t);tip._t=setTimeout(()=>tip.remove(),6000);
+  const r=tip.getBoundingClientRect();if(r.top<8)tip.style.top=(parseFloat(tip.style.top)+8-r.top)+"px"}).observe(document.body,{childList:true})}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
