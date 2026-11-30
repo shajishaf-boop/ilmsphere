@@ -4890,10 +4890,10 @@ const getBlob=src=>BL[src]||(BL[src]=fetch(src).then(r=>{if(!r.ok)throw 0;return
 function recite(list,rep,onAyah,onDone){stop();const tok=++recTok;let k=0,r=0;const A=AUD;
  const fin=()=>{if(tok==recTok){A.pause();onDone&&onDone()}};
  const seg=()=>{if(tok!=recTok)return;if(k>=list.length)return fin();const [s,a]=list[k];r==0&&onAyah&&onAyah(list[k]);
-  const src=a==0?"rec/bsm.mp3":`rec/${String(s).padStart(3,"0")}.mp3`;const tt=RT[s]||{};const [st,en]=a==0?[0,1e9]:(Array.isArray(tt)?tt[a-1]:tt[a]);
-  const go=()=>{A.currentTime=st;A.play().then(watch).catch(fin)};
+  const src=a==0?"rec/bsm.mp3":`rec/${String(s).padStart(3,"0")}.mp3`;const tt=RT[s]||{};const [st,en0]=a==0?[0,1e9]:(Array.isArray(tt)?tt[a-1]:tt[a]);const nx=Array.isArray(tt)?tt[a]:null;const en=a==0?1e9:(nx?Math.max(en0,nx[0]-0.06):1e9);
+  const go=()=>{A.currentTime=st;A.play().then(()=>watch()).catch(fin)};
   if(A._loaded!==src||A.src!==A._url){A.dataset.k=src;A.pause();getBlob(src).then(u=>{if(tok!=recTok)return;A.src=u;A._loaded=src;A._url=A.src;A.onloadedmetadata=()=>{A.onloadedmetadata=null;if(tok==recTok)go()};A.load()}).catch(fin)}else go();
-  const watch=()=>{const tick=()=>{if(tok!=recTok)return;if(A.ended||A.currentTime>=en-0.02){A.pause();r++;if(r<rep){setTimeout(seg,500)}else{r=0;k++;setTimeout(seg,350)}return}requestAnimationFrame(tick)};requestAnimationFrame(tick)}};
+  const watch=()=>{const tick=()=>{if(tok!=recTok)return;if(A.ended||A.currentTime>=en-0.02){A.pause();r++;if(r<rep&&a!==0){setTimeout(seg,500)}else{r=0;k++;setTimeout(seg,350)}return}requestAnimationFrame(tick)};requestAnimationFrame(tick)}};
  seg()}
 function surah(n){setTab("mem");head("juz");loadJuz(()=>{
  const s=JUZ.find(x=>x.n==n);if(!s)return go("juz");if(typeof n!="number")head("kursi");S.mem=S.mem||{};S.qv=S.qv||{c:true,m:true,tl:true};
@@ -4906,7 +4906,7 @@ function surah(n){setTab("mem");head("juz");loadJuz(()=>{
   if(mode=="mushaf"){const used=[...new Set(s.v.flatMap(v=>v.r.map(r=>r[2])))].filter(TJQ).concat(s.v.some(v=>/[خصضغطقظ]/.test(v.t))?["tafkhim"]:[]);body=`<div class="mpage"><div class="mpin">${typeof n=="number"&&n!=1?`<div class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`:""}<div class="mtx">${s.v.map(v=>`<span class="ayah" id="ay${v.a}" data-pa="${v.a}">${colorAyah(v,S.qv.c)} <span class="an">${arNum(v.a)}</span></span>`).join(" ")}</div></div>${S.qv.c?`<div class="mleg">${used.map(r=>`<span><i style="background:${r=="tafkhim"?TJTX[r]:TJCOL[r]}"></i>${tjn(r)}</span>`).join("")}</div>`:""}</div>`}
   else if(mode=="read"){body=(typeof n=="number"&&n!=1?`<div class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`:"")+s.v.map(v=>`<div class="ayah" id="ay${v.a}"><div class="qt">${colorAyah(v,S.qv.c)}<span class="an">${arNum(v.a)}</span></div>${S.qv.tl?`<div class="tl">${v.tl}</div>`:""}${S.qv.m?`<div class="mn">${esc(v[S.lang]||v.en)}</div>`:""}<div class="arow"><button class="tg" data-pa="${v.a}">${PLAYI} ${t("listen")}</button></div></div>`).join("")}
   else{const v=s.v[i];const txt=lvl?hideWords(v.t,lvl):colorAyah(v,S.qv.c);
-   body=`<div class="memc"><div class="dots2">${s.v.map((x,k)=>`<i class="${mem.includes(x.a)?"on":""}" style="${k==i?"outline:2px solid var(--pri);outline-offset:2px":""}"></i>`).join("")}</div><div class="qt">${txt} <span class="an">${arNum(v.a)}</span></div>${S.qv.tl?`<div class="tl" style="color:var(--soft);font-style:italic">${v.tl}</div>`:""}${S.qv.m?`<div>${esc(v[S.lang]||v.en)}</div>`:""}
+   body=`<div class="memc"><div class="dots2">${s.v.map((x,k)=>`<i class="${mem.includes(x.a)?"on":""}" style="${k==i?"outline:2px solid var(--pri);outline-offset:2px":""}"></i>`).join("")}</div>${i==0&&typeof n=="number"&&n!=1&&n!=9?`<div class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`:""}<div class="qt">${txt} <span class="an">${arNum(v.a)}</span></div>${S.qv.tl?`<div class="tl" style="color:var(--soft);font-style:italic">${v.tl}</div>`:""}${S.qv.m?`<div>${esc(v[S.lang]||v.en)}</div>`:""}
    <div class="mrow"><button class="tg" id="lis">${PLAYI} ${t("listen")}</button><button class="tg" id="rpn">${t("repeatN")}${repN}</button><button class="tg" id="rd">${t("readIt")} <span class="cnt">${reads}×</span></button><button class="tg" id="hd">${lvl==3?t("showAll"):t("hideMore")+(lvl?` (${lvl}/3)`:"")}</button><button class="tg ${mem.includes(v.a)?"on":""}" id="kn">${mem.includes(v.a)?"✓ ":""}${t("iKnow")}</button></div>
    <div class="ctl" style="grid-template-columns:48px minmax(0,1fr) 48px"><button class="cb" id="pv" ${i==0?"disabled":""}>${I.prev}</button><span class="sub">${i+1} / ${s.v.length} · ${mem.length} ${t("memorised")}</span><button class="cb" id="nx" ${i==s.v.length-1?"disabled":""}>${I.next}</button></div></div>`}
   V.innerHTML=`<div class="wrap"><h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span>${s.tl}</span><span class="ar" style="font-size:30px">${s.ar}</span></h1><p class="sub">${S.lang=="en"?s.en+" · ":""}${s.v.length} ${t("ayahs")}</p>${bar()}${S.qv.c&&mode!="mushaf"?legend():""}${body}<p class="note">${t("reciter")}. ${t("juzNote")}</p></div>`;
@@ -5438,7 +5438,7 @@ function gName(){loadJuz(()=>{const J2=JUZ.filter(s=>typeof s.n=="number");let i
 function gListen(){loadJuz(()=>{const J2=JUZ.filter(s=>typeof s.n=="number");let i=0,score=0;const R=5;
  const nx=()=>{if(i>=R)return gameDone("g-slisten",score,R,"ac-juz");const s=shuffle(J2)[0];const o=[s,...shuffle(J2.filter(x=>x!=s)).slice(0,2)];
   gameWrap(t("gListenS"),"ac-juz",`<p class="pgno">${i+1} / ${R}</p><div class="row" style="justify-content:center;margin:20px 0"><button class="btn big2" id="pl">${PLAYI} ${t("listen")}</button></div><div id="qq"></div>`);
-  $("#pl").onclick=()=>recite([[s.n,1]],1);let first=true;
+  $("#pl").onclick=()=>recite(Object.assign([[s.n,1]],{nb:1}),1);let first=true;
   mcq($("#qq"),t("gListenQ"),o.map(x=>`${x.tl} <span class="ar">${x.ar}</span>`),0,ok=>{if(ok){if(first)score++;i++;stop();setTimeout(nx,150)}first=false})};nx()})}
 
 // ---- Arabic dictionary (Levels 1–2: letters and their example words) ----
@@ -6119,7 +6119,7 @@ const qariUrl=(s,a)=>{const q=QARIS.find(x=>x[0]==S.qari);if(!q||!q[2])return nu
  const fin=()=>{if(tok==recTok){A.pause();onDone&&onDone()}};
  const seg=()=>{if(tok!=recTok)return;if(k>=list.length)return fin();const [s,a]=list[k];r==0&&onAyah&&onAyah(list[k]);
   const url=qariUrl(s,a);A._url="";A._loaded="";A.src=url;A.playbackRate=S.slow?.75:1;
-  A.onended=()=>{if(tok!=recTok)return;r++;if(r<rep)setTimeout(()=>{A.currentTime=0;A.play().catch(fin)},400);else{r=0;k++;setTimeout(seg,250)}};
+  A.onended=()=>{if(tok!=recTok)return;r++;if(r<rep&&a!==0)setTimeout(()=>{A.currentTime=0;A.play().catch(fin)},400);else{r=0;k++;setTimeout(seg,250)}};
   A.onerror=()=>{if(tok!=recTok)return;A.onerror=null;toast(t("qariOffline"));_rc(list.slice(k),rep,onAyah,onDone)};
   A.play().catch(()=>{})};
  seg()}}
@@ -6202,6 +6202,9 @@ window.shareApp=shareApp;
   rc.parentNode.insertBefore(c,rc);
   c.querySelectorAll("[data-rt0]").forEach(b=>b.onclick=()=>{if(!b.classList.contains("sure")){c.querySelectorAll(".sure").forEach(x=>{x.classList.remove("sure");x.textContent=t("reset")});b.classList.add("sure");b.textContent=t("rtSure");return}
    clear(b.dataset.rt0);save();try{stars()}catch(e){}toast(t("rtDoneT"));const row=b.closest(".rtr");row.querySelector("small").textContent=t("rtNone");b.classList.remove("sure");b.textContent=t("reset");b.disabled=true})}}
+
+// ---------- every surah recitation that starts at ayah 1 begins with Bismillah (not Al-Fatihah, whose first ayah it is, nor At-Tawbah) ----------
+{const _rc2=recite;recite=function(list,rep,onAyah,onDone){if(list&&list.length&&!list.nb&&typeof list[0][0]=="number"){const s0=list[0][0];if(list[0][1]==1&&s0!=1&&s0!=9&&!list.some(x=>x[1]==0))list=[[s0,0]].concat(list)}return _rc2(list,rep,onAyah,onDone)}}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
