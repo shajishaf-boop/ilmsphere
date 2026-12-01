@@ -3229,6 +3229,8 @@ window.TTR={"ta": {"Family Tree of the Prophets: Adam to Muhammad (Sallallahu al
 Object.assign(window.TTR.ta,{"Nabi and Rasul: Prophets and Messengers":"நபியும் ரஸூலும்: நபிமார்களும் தூதர்களும்","Introduction to the Women Companions":"பெண் ஸஹாபாக்கள் – அறிமுகம்","Qur'an and Hadith":"குர்ஆனும் ஹதீஸும்","The Five Pillars of Islam":"இஸ்லாத்தின் ஐந்து தூண்கள்","The Six Pillars of Faith":"ஈமானின் ஆறு அடிப்படைகள்","Seeking Refuge (Isti'adha)":"பாதுகாப்புத் தேடுதல் (இஸ்திஆதா)","The 99 Names of Allah (Asma'ul Husna)":"அல்லாஹ்வின் 99 திருநாமங்கள் (அஸ்மாஉல் ஹுஸ்னா)","Signs of the Day of Judgement":"மறுமை நாளின் அடையாளங்கள்"});
 Object.assign(window.TTR.hi,{"Nabi and Rasul: Prophets and Messengers":"नबी और रसूल: पैग़म्बर और संदेशवाहक","Introduction to the Women Companions":"महिला सहाबा का परिचय","Qur'an and Hadith":"क़ुरआन और हदीस","The Five Pillars of Islam":"इस्लाम के पाँच स्तंभ","The Six Pillars of Faith":"ईमान के छह स्तंभ","Seeking Refuge (Isti'adha)":"पनाह माँगना (इस्तिआज़ा)","The 99 Names of Allah (Asma'ul Husna)":"अल्लाह के 99 नाम (अस्माउल हुस्ना)","Signs of the Day of Judgement":"क़यामत के दिन की निशानियाँ"});
 
+Object.assign(window.TTR.ta,{"Tajweed – Part 1":"தஜ்வீத் – பகுதி 1","Tajweed – Part 2":"தஜ்வீத் – பகுதி 2"});Object.assign(window.TTR.hi,{"Tajweed – Part 1":"तजवीद – भाग 1","Tajweed – Part 2":"तजवीद – भाग 2"});
+
 // One short explanation for each of the 99 Names, in simple English, in the same order as NAMES.
 const NDESC=[
 "He whose mercy covers all of creation, every person, animal and plant, in this world.",
@@ -5276,7 +5278,7 @@ const AMB=(function(){let ctx=null,master=null,nodes=[],timers=[],cur="";
 // ================= IlmSphere: blueprint structure (Phase 1) =================
 const ACADS=[
 // id, blueprint title, colour a, colour b, icon, interactive tools [route,label key or text], explore?
-["quran","Quran & Tajweed","#2563EB","#7C3AED","taj",[["basics","basics"],["tajweed","tajH"],["game-detective","playDet"],["makharij","letterMap"],["says","says"]],0,"tajbook"],
+["quran","Quran & Tajweed","#2563EB","#7C3AED","taj",[["basics","basics"],["game-detective","playDet"],["makharij","letterMap"],["says","says"]],0,"tajbook"],
 ["juz","Juz Amma","#A855F7","#EC4899","juz",[["juz","juz"],["kursi","kursi"]],0],
 ["prophets","Prophet Stories","#7C3AED","#C026D3","stories",[],0],
 ["seerah","Life of the Prophet (Seerah)","#4F46E5","#6D28D9","route",[["game-timeline","gTimeline"]],0],
@@ -5302,9 +5304,9 @@ let ADATA=null;
 function loadAcad(cb){if(ADATA)return cb();V.innerHTML=`<div class="wrap"><p class="sub">…</p></div>`;fetch("academies.json").then(r=>r.json()).then(d=>{ADATA=d;cb()}).catch(()=>{V.innerHTML=`<div class="wrap"><p class="note">Could not load the academy content.</p></div>`})}
 const bpOf=a=>ADATA&&ADATA.ac.find(x=>x.t.toLowerCase().startsWith(a[1].toLowerCase()));
 const chaptersOf=a=>autoParts(a,chaptersOf0(a));
-const chaptersOf0=a=>a[0]=="phrases"?PHRASES.map(p=>({t:p.tl,h:""})):a[0]=="seerah"?seerahChapters():a[0]=="quran"?[...ADATA.tj1.map(c=>Object.assign({grp:"Tajweed Book – Part 1"},c)),...ADATA.tj2.map(c=>Object.assign({grp:"Tajweed Book – Part 2"},c))]:((bpOf(a)||{}).ch||[]);
+const chaptersOf0=a=>a[0]=="phrases"?PHRASES.map(p=>({t:p.tl,h:""})):a[0]=="seerah"?seerahChapters():a[0]=="quran"?TAJWEED.map(l=>({t:tr(l,TJT).title,grp:l.part==1?"Tajweed – Part 1":"Tajweed – Part 2",h:""})):((bpOf(a)||{}).ch||[]);
 const OLDER=/judgement day|fire of hell|signs of the (last|hour)/i;
-const ckey=(a,k)=>"c-"+a+"-"+k;
+const ckey=(a,k)=>a=="quran"&&TAJWEED[k]?"t-"+TAJWEED[k].id:"c-"+a+"-"+k;
 const pctOf=a=>{if(!ADATA)return 0;const ch=chaptersOf(ACAD(a));if(!ch.length)return 0;return Math.round(ch.filter((_,k)=>done(ckey(a,k))).length/ch.length*100)};
 const ring=(p,c)=>`<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(p/100*94.2).toFixed(1)} 94.2" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${p}</text></svg>`;
 const tileA=a=>{let n=0,p=0;try{if(ADATA){n=chaptersOf(a).length;p=pctOf(a[0])}}catch(e){}return `<button class="at" style="--a:${a[2]};--b:${a[3]}" data-go="ac-${a[0]}"><span class="ic">${IC[a[4]]||IC.star}</span><b>${H(AN(a))}</b><small>${n?n+" "+t("chapters"):""}</small><span class="pb"><i style="width:${p}%"></i></span></button>`};
@@ -5387,10 +5389,10 @@ function academy(id){const a=ACAD(id);if(!a)return go("academies");setTab("acade
  ${id=="quran"?quranLevels(a):""}${bp.intro?`<div class="intro bookx">${bp.intro}</div>`:""}
  ${a[5].length?`<h2>${t("interactive")}</h2><div class="tools">${a[5].map(([r,k])=>`<button class="tool" style="--a:${a[2]}" data-go="${r}">${IC[a[4]]||""}<span>${H(t(k))}</span></button>`).join("")}</div>`:""}
 
- ${ch.length?`<h2>${id=="quran"?t("tajBooks"):t("lessonsH")}</h2><div class="list lgrid">${ch.map((c,k)=>{const g=c.grp&&c.grp!=grp?(grp=c.grp,`<h3 class="grph"><span style="background:${a[2]}">${IC[a[4]]||IC.star}</span>${H(TT(c.grp))}</h3>`):"";if(OLDER.test(c.t)&&!isBig())return g+`<div class="item locked"><span class="num">🔒</span><span><b>${H(TT(c.t))}</b><small class="sub">${t("olderOnly")}</small></span></div>`;return g+`<button class="item ${done(ckey(id,k))?"done":""}" data-go="rd-${id}-${k}" style="--ic:${SECB[k%8]};background:linear-gradient(90deg,${SECC[k%8]},#fff 70%)"><span class="num" style="background:${SECB[k%8]};color:#fff">${k+1}</span><span><b>${H(TT(c.t))}</b></span><span class="sc">${done(ckey(id,k))?"✓":"›"}</span></button>`}).join("")}</div>`:""}
+ ${ch.length?`<h2>${t("lessonsH")}</h2><div class="list lgrid">${ch.map((c,k)=>{const g=c.grp&&c.grp!=grp?(grp=c.grp,`<h3 class="grph"><span style="background:${a[2]}">${IC[a[4]]||IC.star}</span>${H(TT(c.grp))}</h3>`):"";if(OLDER.test(c.t)&&!isBig())return g+`<div class="item locked"><span class="num">🔒</span><span><b>${H(TT(c.t))}</b><small class="sub">${t("olderOnly")}</small></span></div>`;return g+`<button class="item ${done(ckey(id,k))?"done":""}" data-go="rd-${id}-${k}" style="--ic:${SECB[k%8]};background:linear-gradient(90deg,${SECC[k%8]},#fff 70%)"><span class="num" style="background:${SECB[k%8]};color:#fff">${k+1}</span><span><b>${H(TT(c.t))}</b></span><span class="sc">${done(ckey(id,k))?"✓":"›"}</span></button>`}).join("")}</div>`:""}
  
  </div>`;restoreAc(id)})}
-function reader(id,k){const a=ACAD(id);if(!a)return go("academies");setTab("academies");head("ac-"+id);loadAcad(()=>{const ch=chaptersOf(a);const c=ch[k];if(!c||(OLDER.test(c.t)&&!isBig()))return go("ac-"+id);
+function reader(id,k){if(id=="quran"&&TAJWEED[k])return go("tj-"+TAJWEED[k].id);const a=ACAD(id);if(!a)return go("academies");setTab("academies");head("ac-"+id);loadAcad(()=>{const ch=chaptersOf(a);const c=ch[k];if(!c||(OLDER.test(c.t)&&!isBig()))return go("ac-"+id);
  setLast("rd-"+id+"-"+k,c.t,a[1],Math.round((k+1)/ch.length*100));
  V.innerHTML=`<div class="wrap rd"><div class="rdh" style="--a:${a[2]};--b:${a[3]}"><small>${H(AN(a))}${c.grp?" · "+H(TT(c.grp)):""} · ${k+1}/${ch.length}</small><h1>${H(TT(c.t))}</h1><div class="row"><button class="btn ghost" id="lsn">${I.spk}${t("listen")}</button></div></div>
  <p class="rvnote">${t(c.own?"notReviewed2":"notReviewed")}${S.lang!="en"&&id!="phrases"?" "+t("trPending"):""}</p>${c.sc?`<div class="obpic" style="margin-top:12px">${sceneSpec(c.sc,"rs"+k)}</div>`:""}<div class="bookx" id="bx" role="region">${c.h}</div>${c.q?`<h2>${t("sQuiz")}</h2><div id="rq"></div>`:""}
