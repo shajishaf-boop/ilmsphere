@@ -1193,6 +1193,65 @@ body.th-mild header,body.th-mild nav.tabs{background:color-mix(in srgb,var(--bg)
 .bookx.story li{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:6px 0!important;list-style:disc}
 .bookx.story ul{list-style:disc}.bookx.story li::before{display:none!important}
 .dtile .hon{color:rgba(255,255,255,.75)!important}
+
+/* ---- uniform name cards, light themes, less empty space (1 Dec) ---- */
+.slib .sbk .sic{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.18)}
+.slib .sbk .sic svg{width:20px;height:20px;color:#fff}
+.sbk .sbig{font-size:34px;line-height:1.2;align-self:flex-end}
+.sbk .spb{display:block;width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden}.sbk .spb i{display:block;height:100%;background:#fff;border-radius:4px}
+.catpage .slib{margin-top:14px}
+.dthemes h2{margin:18px 0 0}
+/* Islam for Kids cards: light colour, bigger text, no empty space */
+.book{align-items:flex-start}
+.bpage{border:0!important}
+.bpage:nth-child(5n+1){background:linear-gradient(160deg,#EDE9FE,#F5F3FF)}
+.bpage:nth-child(5n+2){background:linear-gradient(160deg,#E0F2FE,#F0F9FF)}
+.bpage:nth-child(5n+3){background:linear-gradient(160deg,#FCE7F3,#FDF2F8)}
+.bpage:nth-child(5n+4){background:linear-gradient(160deg,#DCFCE7,#F0FDF4)}
+.bpage:nth-child(5n+5){background:linear-gradient(160deg,#FFEDD5,#FFF7ED)}
+.bpage .bx{padding:22px 22px 18px}
+.bpage h3{font-size:23px;color:#5B21B6}
+.bpage p{font-size:19.5px;line-height:1.7;color:#1E293B}
+.bpage .ar{background:rgba(255,255,255,.7)}
+/* games and questions: colourful answers, no big empty area */
+.opts .opt,.mcq .opt{min-height:62px;font-size:18px;border:0!important;box-shadow:0 4px 12px rgba(15,23,42,.06)}
+.opts .opt:nth-child(4n+1),.mcq .opt:nth-child(4n+1){background:#EDE9FE}
+.opts .opt:nth-child(4n+2),.mcq .opt:nth-child(4n+2){background:#E0F2FE}
+.opts .opt:nth-child(4n+3),.mcq .opt:nth-child(4n+3){background:#FCE7F3}
+.opts .opt:nth-child(4n+4),.mcq .opt:nth-child(4n+4){background:#DCFCE7}
+.opts .opt.ok,.mcq .opt.ok{background:#BBF7D0!important;outline:2px solid #16A34A}
+.opts .opt.no,.mcq .opt.no{background:#FECACA!important;outline:2px solid #DC2626}
+/* home fits one screen */
+.hmclean{display:flex;flex-direction:column;gap:12px}
+.hmclean>*{margin-top:0!important;margin-bottom:0!important}
+.hmclean .seg-h{margin-top:6px!important}
+.hmclean .mp2>div{padding:10px 6px!important}
+/* light & mild themes: the cards follow the theme in soft colours */
+body.th-mild .sbk,body.th-mild .stbanner{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 26%,#fff),color-mix(in srgb,var(--b) 14%,#fff))!important;color:#1E293B!important;box-shadow:0 6px 16px rgba(15,23,42,.08)}
+body.th-mild .sbk b,body.th-mild .stbanner h1{color:#1E293B!important}
+body.th-mild .sbk small,body.th-mild .stbanner small,body.th-mild .sbk .sno,body.th-mild .stbanner .sno{color:#475569!important}
+body.th-mild .sbk .sar,body.th-mild .stbanner .sar,body.th-mild .sbk .sbig{color:color-mix(in srgb,var(--a) 80%,#000)!important}
+body.th-mild .sbk .npat,body.th-mild .stbanner .npat{color:var(--a)!important;opacity:.14}
+body.th-mild .sbk .sic{background:rgba(255,255,255,.8)}body.th-mild .sbk .sic svg{color:var(--a)}
+body.th-mild .sbk .spb{background:rgba(15,23,42,.08)}body.th-mild .sbk .spb i{background:var(--a)}
+body.th-mild .stbanner .stlisten{background:rgba(255,255,255,.8);color:var(--a);border-color:transparent}
+body.th-mild .stbanner .hon,body.th-mild .sbk .hon{color:#64748B!important}
+body.th-mild .stnav .stn.nx{background:color-mix(in srgb,var(--g1) 30%,#fff);color:#1E293B}
+.catpage .sbk .sar,.dthemes .sbk .sar{font-size:26px}
+.book{transition:height .25s ease}
+
+/* home: one screen, two tiles side by side */
+.hmclean{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+.hmclean>.hm2,.hmclean>.seg-h,.hmclean>.mp,.hmclean>h2{grid-column:1/-1}
+.hmclean .hm2{padding:14px 16px!important}
+.hmclean .hm2 .hdl{margin-top:8px!important;padding-top:8px!important}
+.hmclean .cl2,.hmclean .famcard{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-height:128px;padding:14px!important;margin:0!important;text-align:left}
+.hmclean .cl2 .clg,.hmclean .famcard>span:last-child:not(:first-child){display:none}
+.hmclean .famcard small,.hmclean .famcard p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px}
+.hmclean .cl2 .clt b{font-size:16px}
+.hmclean .seg-h{margin:4px 0 -4px!important}.hmclean .seg-h h2{font-size:18px;margin:0}
+.hmclean .mp2{gap:8px}.hmclean .mp2>div{padding:8px 4px!important;min-height:0}
+.hmclean .mp2 i{font-size:16px}.hmclean .mp2 b{font-size:20px}.hmclean .mp2 small{font-size:12px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IlmSphere"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#6D28D9"></head>
 <body>
@@ -6291,7 +6350,7 @@ window.shareApp=shareApp;
 {const SHIC=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>`;
  const card=()=>{const c=document.createElement("button");c.className="sharecard";c.innerHTML=`<span class="shi">${SHIC}</span><span><b>${t("shareH")}</b><small>${t("shareP")}</small></span><span class="sha">›</span>`;c.onclick=shareApp;return c};
  const add=()=>{const h=location.hash.slice(1)||"home";const w=document.querySelector("#view .wrap");if(!w||w.querySelector(".sharecard"))return;
-  if(h=="home"&&S.onb)w.appendChild(card());else if(h=="settings"){const set=w.querySelector(".set")||w;const c=card();set.prepend(c)}};
+  if(h=="settings"){const set=w.querySelector(".set")||w;const c=card();set.prepend(c)}};
  const ob=new MutationObserver(add);const st=()=>{const v=document.getElementById("view");if(v)ob.observe(v,{childList:true});else setTimeout(st,300)};st()}
 // ---------- reset one topic at a time ----------
 {const EXTRA={prophets:{p:["s-"]},juz:{p:["sl-","j-"],mem:1},quran:{p:["q-","t-"]},names:{names:1},ifk:{p:["d-","i-"]},manners:{p:["a-"]},duas:{k:["l-duas"]},kalimas:{k:["l-kalimas"]},salah:{k:["l-salah","l-wudu"]},hajj:{k:["l-hajj"]},wisdom:{k:["l-hadith"]}};
@@ -6534,7 +6593,7 @@ function storyRead(id,k){const a=ACAD(id);setTab("academies");head("ac-"+id);loa
 {const _h=homeBP;homeBP=function(){_h.apply(this,arguments);const w=document.querySelector(".wrap.hm");if(!w)return;
   const rm=el=>{if(el)el.remove()};const prevH=el=>{const p=el&&el.previousElementSibling;return p&&(p.tagName=="H2"||p.classList.contains("seg-h"))?p:null};
   [".focus.mini","#atg",".exg",".wis"].forEach(s=>{const el=w.querySelector(s);if(el){rm(prevH(el));rm(el)}});
-  [".gamesb",".season",".ql",".hm2 .streak",".hm2 .icb[data-go=settings]"].forEach(s=>w.querySelectorAll(s).forEach(rm));
+  [".gamesb",".season",".ql",".hm2 .streak",".hm2 .icb[data-go=settings]",".sharecard"].forEach(s=>w.querySelectorAll(s).forEach(rm));
   const st=w.querySelector(".cl2 .clt b");if(st&&!S.last){st.textContent=t("startL");const sm=w.querySelector(".cl2 .clt small");if(sm)sm.remove()}
   w.classList.add("hmclean")}}
 // Category tabs: only the topics. All games are in the Fun tab, so they are not repeated here.
@@ -6544,12 +6603,37 @@ function storyRead(id,k){const a=ACAD(id);setTab("academies");head("ac-"+id);loa
 
 // topic tiles: say what is inside instead of "lessons"
 function tileCount(a,n){const id=a[0];const L={en:["names","phrases","Kalimas","topics","surahs","stories"],ta:["திருநாமங்கள்","சொற்றொடர்கள்","கலிமாக்கள்","தலைப்புகள்","சூராக்கள்","வரலாறுகள்"],hi:["नाम","वाक्यांश","कलिमे","विषय","सूरतें","कहानियाँ"]}[S.lang]||[];
- if(id=="names")return "99 "+L[0];if(id=="phrases")return n+" "+L[1];if(id=="kalimas")return "6 "+L[2];if(id=="ifk")return (window.DEEN?DEEN.length:n)+" "+L[3];if(id=="juz")return "38 "+L[4];
+ if(id=="names")return "99 "+L[0];if(id=="phrases")return n+" "+L[1];if(id=="kalimas")return "6 "+L[2];if(id=="ifk")return (typeof DEEN!="undefined"?DEEN.length:n)+" "+L[3];if(id=="juz")return "38 "+L[4];
  if(["prophets","family","sahabah","women","seerah"].includes(id))return n+" "+L[5];if(STORYT.includes(id))return n+" "+L[3];return ""}
 
 // Islamic Phrases: one heading and the phrase cards (the game is in Fun, the Kalimas have their own topic)
 {const _pp=phrasesPage;phrasesPage=function(){_pp.apply(this,arguments);const w=document.querySelector("#view .wrap");if(!w)return;
   w.querySelectorAll('[data-go="game-phrase"],.kalb,[data-go="kalimas"]').forEach(el=>{const row=el.closest(".row");(row&&row.children.length==1?row:el).remove()})}}
+// ---------- the colourful name card, used the same way everywhere ----------
+const TAR={quran:"الْقُرْآن",juz:"جُزْءُ عَمَّ",dict:"الْمُعْجَم",prophets:"قَصَصُ الْأَنْبِيَاء",seerah:"السِّيرَة",family:"آلُ الْبَيْت",sahabah:"الصَّحَابَة",women:"نِسَاءٌ صَالِحَات",ifk:"الْإِسْلَام",kalimas:"الْكَلِمَات",salah:"الصَّلَاة",duas:"الْأَدْعِيَة",names:"الْأَسْمَاءُ الْحُسْنَى",phrases:"كَلِمَاتٌ طَيِّبَة",manners:"الْآدَاب",medicine:"الطِّبّ",wisdom:"الْحِكْمَة",hajj:"الْحَجُّ وَالْعُمْرَة",ramadan:"رَمَضَان",scientists:"الْعُلَمَاء",calendar:"التَّقْوِيمُ الْهِجْرِيّ"};
+function ncard(o,i){const [c1,c2]=o.c||stCol(i);return `<button class="sbk${o.ar?"":" noar"}" data-go="${o.go}" style="--a:${c1};--b:${c2}">${NPAT}<span class="sno">${o.top!=null?o.top:String(i+1).padStart(2,"0")}</span>${o.ar?`<span class="sar">${o.ar}</span>`:""}${o.big?`<span class="sbig">${o.big}</span>`:""}<b>${H(o.title)}</b>${o.sub?`<small>${H(o.sub)}</small>`:""}${o.pct?`<span class="spb"><i style="width:${o.pct}%"></i></span>`:""}${o.done?`<span class="ok">${I.check}</span>`:""}</button>`}
+// category tabs
+{const _cp2=catPage;catPage=function(k){_cp2.apply(this,arguments);const c=CATS[k];if(!c)return;let n=0;const iv=setInterval(()=>{const g=document.querySelector(".wrap.catpage .atg");if(g||++n>40)clearInterval(iv);if(!g)return;
+  g.outerHTML=`<div class="slib">${c[4].map(id=>ACAD(id)).filter(Boolean).map((a,i)=>{let cnt=0,p=0;try{cnt=chaptersOf(a).length;p=pctOf(a[0])}catch(e){}return ncard({go:"ac-"+a[0],top:`<span class="sic">${IC[a[4]]||IC.star}</span>`,ar:TAR[a[0]]||"",title:AN(a),sub:tileCount(a,cnt),pct:p,c:[a[2],a[3]]},i)}).join("")}</div>`},60)}}
+// Islam for Kids topics
+{const _db=deenBooks;deenBooks=function(){_db.apply(this,arguments);const show=id=>isBig()||!["hell","signs"].includes(id);let i=0;
+  const w=document.querySelector(".dthemes");if(!w)return;
+  w.innerHTML=DTH.map(([k,ids])=>`<h2>${t(k)}</h2><div class="slib">${ids.filter(show).map(id=>{const d=DEEN.find(x=>x.id==id);if(!d)return"";const L=tr(d,DNT);return ncard({go:"topic-"+id,ar:d.ar,title:L.title,sub:"",done:done("d-"+id)},i++)}).join("")}</div>`).join("")}}
+// games
+{const _gh=gamesHub;gamesHub=function(){_gh.apply(this,arguments);let i=0;document.querySelectorAll(".glist").forEach(gl=>{const items=[...gl.querySelectorAll(".grow")].map(b=>({go:b.dataset.go=="sl-112-7"?"jg-order-112":b.dataset.go,big:(b.querySelector(".gi")||{}).textContent||"🎮",title:(b.querySelector("b")||{}).textContent||""}));
+  gl.outerHTML=`<div class="slib">${items.map(o=>ncard(Object.assign(o,{top:""}),i++)).join("")}</div>`})}}
+// Juz 'Amma surahs
+{const _ja=juzAcademy;juzAcademy=function(a){_ja.apply(this,arguments);let n=0;const iv=setInterval(()=>{const l=document.querySelector(".wrap .list");if(l&&l.querySelector(".srow")){clearInterval(iv);
+  const items=[...l.querySelectorAll(".srow")].map(b=>({go:b.dataset.go,top:(b.querySelector(".num")||{}).textContent,ar:(b.querySelector(".ar")||{}).textContent,title:((b.querySelector("small")||{}).textContent||"").split(" · ")[0],sub:((b.querySelector("small")||{}).textContent||"").split(" · ").slice(1).join(" · "),done:/✓/.test((b.querySelector(".pc2")||{}).textContent||"")}));
+  l.outerHTML=`<div class="slib">${items.map((o,i)=>ncard(o,i)).join("")}</div>`}else if(++n>60)clearInterval(iv)},60)}}
+
+// Islam for Kids: the title Arabic word is not tajweed-coloured; Share lives in Settings
+{const _bv2=bookView;bookView=function(){_bv2.apply(this,arguments);document.querySelectorAll("#view h1 + p.ar").forEach(p=>p.dataset.tjd=1)}}
+
+// Islam for Kids topic: the card area is as tall as the card being read, so the arrows sit right under it
+{const _bv3=bookView;bookView=function(){_bv3.apply(this,arguments);const bk=document.getElementById("book");if(!bk)return;const pages=[...bk.querySelectorAll(".bpage")];
+  const fit=()=>{const k=Math.round(bk.scrollLeft/(bk.clientWidth+14));const p=pages[Math.max(0,Math.min(pages.length-1,k))];if(p)bk.style.height=(p.offsetHeight+16)+"px"};
+  let tm=null;bk.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(fit,80)});setTimeout(fit,50);window.addEventListener("resize",fit)}}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";window._routing=_h;setTimeout(()=>{if(window._routing===_h)window._routing=null},0);if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
