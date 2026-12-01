@@ -1252,6 +1252,14 @@ body.th-mild .stnav .stn.nx{background:color-mix(in srgb,var(--g1) 30%,#fff);col
 .hmclean .seg-h{margin:4px 0 -4px!important}.hmclean .seg-h h2{font-size:18px;margin:0}
 .hmclean .mp2{gap:8px}.hmclean .mp2>div{padding:8px 4px!important;min-height:0}
 .hmclean .mp2 i{font-size:16px}.hmclean .mp2 b{font-size:20px}.hmclean .mp2 small{font-size:12px}
+
+/* Qur'an path levels in the card colours */
+.lvls .lvl{background:linear-gradient(160deg,var(--a),var(--b))!important;color:#fff;border:0!important;box-shadow:0 8px 18px rgba(15,23,42,.18)}
+.lvls .lvl b{color:#fff!important}.lvls .lvl small{color:rgba(255,255,255,.85)!important}
+.lvls .lvl .ln{background:rgba(255,255,255,.2)!important;color:#fff!important}
+.lvls .lvl .tg{background:rgba(255,255,255,.92)!important;color:#1E293B!important;border:0!important}
+body.th-mild .lvls .lvl{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 24%,#fff),color-mix(in srgb,var(--b) 12%,#fff))!important;color:#1E293B}
+body.th-mild .lvls .lvl b{color:#1E293B!important}body.th-mild .lvls .lvl small{color:#475569!important}body.th-mild .lvls .lvl .ln{background:#fff!important;color:var(--a)!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IlmSphere"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#6D28D9"></head>
 <body>
@@ -6634,6 +6642,17 @@ function ncard(o,i){const [c1,c2]=o.c||stCol(i);return `<button class="sbk${o.ar
 {const _bv3=bookView;bookView=function(){_bv3.apply(this,arguments);const bk=document.getElementById("book");if(!bk)return;const pages=[...bk.querySelectorAll(".bpage")];
   const fit=()=>{const k=Math.round(bk.scrollLeft/(bk.clientWidth+14));const p=pages[Math.max(0,Math.min(pages.length-1,k))];if(p)bk.style.height=(p.offsetHeight+16)+"px"};
   let tm=null;bk.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(fit,80)});setTimeout(fit,50);window.addEventListener("resize",fit)}}
+// ---------- Qur'an pages in the same name-card style ----------
+const QCARD=["tajweed","basics","juz","memorise","mem"];
+function listToCards(root){root.querySelectorAll(".list").forEach(l=>{const bs=[...l.children].filter(b=>b.matches("button.item,button.srow"));if(bs.length<3||bs.length!=l.children.length)return;
+  const items=bs.map(b=>({go:b.dataset.go,top:(b.querySelector(".num")||{}).textContent||"",ar:(b.querySelector(".ar")||{}).textContent||"",title:(b.querySelector("b")||{}).textContent||"",sub:"",done:b.classList.contains("done")}));
+  const st=l.getAttribute("style")||"";l.outerHTML=`<div class="slib" style="${st}">${items.map((o,i)=>ncard(o,i)).join("")}</div>`})}
+{const ob=new MutationObserver(()=>{const h=location.hash.slice(1);if(!QCARD.includes(h))return;const v=document.getElementById("view");if(v&&v.querySelector(".list > button.item"))listToCards(v)});
+ const st=()=>{const v=document.getElementById("view");if(v)ob.observe(v,{childList:true,subtree:true});else setTimeout(st,300)};st()}
+// Qur'an & Tajweed topic: the tools as name cards
+{const _ac3=academy;academy=function(id){_ac3.apply(this,arguments);if(id!="quran")return;const a=ACAD("quran");let n=0;const iv=setInterval(()=>{const tl=document.querySelector(".wrap .tools");if(tl||++n>40)clearInterval(iv);if(!tl)return;
+  const items=[...tl.querySelectorAll("button.tool")].map(b=>({go:b.dataset.go,title:(b.querySelector("span")||{}).textContent||"",top:`<span class="sic">${IC[a[4]]||IC.star}</span>`}));
+  tl.outerHTML=`<div class="slib">${items.map((o,i)=>ncard(o,i)).join("")}</div>`},60)}}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";window._routing=_h;setTimeout(()=>{if(window._routing===_h)window._routing=null},0);if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
