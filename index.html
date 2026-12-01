@@ -5280,7 +5280,7 @@ const ACADS=[
 // id, blueprint title, colour a, colour b, icon, interactive tools [route,label key or text], explore?
 ["quran","Quran & Tajweed","#2563EB","#7C3AED","taj",[["basics","basics"],["tajweed","tajH"],["game-detective","playDet"],["makharij","letterMap"],["says","says"]],0,"tajbook"],
 ["juz","Juz Amma","#A855F7","#EC4899","juz",[["juz","juz"],["kursi","kursi"]],0],
-["prophets","Prophet Stories","#7C3AED","#C026D3","stories",[],0],
+["prophets","Prophet Stories","#7C3AED","#C026D3","stories",[["stories","wStories"],["story-seerah","seerah"]],0],
 ["seerah","Life of the Prophet (Seerah)","#4F46E5","#6D28D9","route",[["game-timeline","gTimeline"]],0],
 ["dict","Arabic Dictionary","#2EC4F1","#2F80ED","basics",[],0],
 ["phrases","Islamic Phrases","#EC4899","#6366F1","says",[["game-phrase","gPhrase"],["kalimas","kalimas"]],0],
@@ -6404,7 +6404,7 @@ function familyTime(){setTab("home");head("home");loadJuz(()=>{const day=Math.fl
  const _ld=load;load=function(d){_ld(d);if(d&&d.best&&!d.ord3)S.ord3=0;if(!S.ord3){S.best=mv(S.best);S.last=mvL(S.last);if(S.pd)for(const id in S.pd){const p=S.pd[id];if(p){p.best=mv(p.best);p.last=mvL(p.last)}}try{localStorage.setItem(KEY,JSON.stringify(Object.assign(S,{ord3:1})))}catch(e){}}S.ord3=1}}
 // the animated picture stories, the short film and the picture books repeated the text lessons: send their links to the one full version
 {const PIDX={adam:"Prophet Adam",idris:"Prophet Idris",nuh:"Prophet Nuh",hud:"Prophet Hud",salih:"Prophet Salih",ibrahim:"Prophet Ibrahim (Peace be upon him)",ismail:"Prophet Ismail",ishaq:"Prophet Ibrahim (Peace be upon him) & Prophet Ishaq",lut:"Prophet Lut",yaqub:"Prophet Yaqub",yusuf:"Prophet Yusuf (",ayyub:"Prophet Ayyub",shuayb:"Prophet Shu'ayb",musa:"Prophet Musa",harun:"Prophet Harun",dawud:"Prophet Dawud",sulaiman:"Prophet Sulaiman",ilyas:"Prophet Ilyas",alyasa:"Prophet Al-Yasa",dhulkifl:"Prophet Dhu'l-kifl",yunus:"Prophet Yunus",zakariya:"Prophet Zakariya",yahya:"Prophet Yahya",isa:"Prophet Isa"};
- const target=h=>{if(h=="stories")return "ac-prophets";if(h=="deen"||h=="pillars"||h=="iman"||/^topic-|^pillar-/.test(h))return "ac-ifk";
+ const target=h=>{if(h=="ac-ifk")return "deen";
   if(h=="story-seerah"||h=="story-muhammad")return "ac-seerah";
   const m=h.match(/^story-(\w+)$/);if(m){const key=PIDX[m[1]];const a=ADATA&&ADATA.ac.find(x=>x.t.startsWith("Prophet Stories"));if(key&&a){const k=a.ch.findIndex(c=>c.t==key||c.t.startsWith(key));if(k>=0)return "rd-prophets-"+k}return "ac-prophets"}
   return null};
