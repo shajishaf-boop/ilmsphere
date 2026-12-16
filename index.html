@@ -6959,7 +6959,7 @@ function trimForSync(){const cut=h=>{if(!h)return;const ks=Object.keys(h).sort()
  ta:{resetH:"இந்தக் குழந்தையை மீட்டமை",resetP:"இந்தக் குழந்தையின் நட்சத்திரங்கள், பதக்கங்கள், முடித்த தலைப்புகள், மனனம் செய்த ஆயத்துகள், சொல் புத்தகம், ஸ்டிக்கர்கள், தினசரி மதிப்பெண்கள், தொடர் நாட்கள் அழிக்கப்படும். மற்ற குழந்தைகள், சுயவிவரங்கள், அமைப்புகள் அப்படியே இருக்கும்.",startOverH:"அனைத்தையும் நீக்கு (பெற்றோருக்கு)",startOverP:"இந்தச் சாதனத்தில் உள்ள எல்லாக் குழந்தைகளையும் முழு முன்னேற்றத்தையும் நீக்கி, செயலியை மீண்டும் அமைக்கும்.",startOverB:"அனைத்தையும் நீக்கு"},
  hi:{resetH:"इस बच्चे को रीसेट करें",resetP:"इस बच्चे के सितारे, बैज, पूरे किए विषय, याद की गई आयतें, शब्द-पुस्तिका, स्टिकर, रोज़ के अंक और लगातार दिन मिट जाएँगे। बाक़ी बच्चे, प्रोफ़ाइल और सेटिंग्स बनी रहेंगी।",startOverH:"सब कुछ हटाएँ (माता-पिता के लिए)",startOverP:"इस डिवाइस से सभी बच्चे और सारी प्रगति हटाकर ऐप को फिर से सेट करता है।",startOverB:"सब कुछ हटाएँ"}};
  for(const l in R)Object.assign(UI[l],R[l])}
-window.__ilm={get S(){return S},save:()=>save(),switchProfile:i=>switchProfile(i),ckey:(a,k)=>ckey(a,k)};
+window.__ilm={get S(){return S},stCh:id=>stChapters(ACAD(id)).map(c=>[c._intro?"_intro":c.t,c.h]),save:()=>save(),switchProfile:i=>switchProfile(i),ckey:(a,k)=>ckey(a,k)};
 // 5. a name for every control, keyboard use for tappable cards, and no tiny tap targets or text
 for(const [l,v] of [["en","Reset"],["ta","மீட்டமை"],["hi","रीसेट"]])UI[l].rtB=v;
 const A11Y={back:()=>t("back")||"Back",pfb:()=>t("profile")||"Profile",logo:()=>"IlmSphere – "+(t("home")||"Home"),"stars-pill":()=>t("stars")||"Stars"};
@@ -6971,6 +6971,14 @@ function a11yPass(root){(root||document).querySelectorAll("button,a,[data-go],[r
 document.addEventListener("keydown",e=>{const el=e.target;if((e.key=="Enter"||e.key==" ")&&el&&el.getAttribute&&el.getAttribute("role")=="button"&&el.tagName!="BUTTON"){e.preventDefault();el.click()}});
 // Home has a page heading for screen readers
 {const _h=homeBP;homeBP=function(){_h.apply(this,arguments);const w=document.querySelector(".hmclean");if(w&&!w.querySelector("h1.srh"))w.insertAdjacentHTML("afterbegin",`<h1 class="srh">IlmSphere – ${t("home")||"Home"}</h1>`)}}
+
+// ---------- round 14: the story text in Tamil and Hindi ----------
+// Each language's text lives in its own file (tr_ta.json, tr_hi.json) and is loaded only when that language is chosen.
+const TRD={};
+function loadTR(lang,cb){if(lang=="en"||TRD[lang]){cb&&cb();return}fetch("tr_"+lang+".json").then(r=>r.ok?r.json():{}).then(d=>{TRD[lang]=d||{};cb&&cb()}).catch(()=>{TRD[lang]={};cb&&cb()})}
+{const _la=loadAcad;loadAcad=function(cb){_la(()=>loadTR(S.lang,cb))}}
+{const _sc=stChapters;stChapters=function(a){const ch=_sc.apply(this,arguments);const T=TRD[S.lang];if(!T||S.lang=="en")return ch;const id=a[0];
+ return ch.map(c=>{const k=id+"|"+(c._intro?"_intro":c.t);return T[k]?Object.assign({},c,{h:T[k],_tr:1}):c})}}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";window._routing=_h;setTimeout(()=>{if(window._routing===_h)window._routing=null},0);if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
