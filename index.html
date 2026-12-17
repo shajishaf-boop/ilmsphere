@@ -6980,6 +6980,52 @@ function loadTR(lang,cb){if(lang=="en"||TRD[lang]){cb&&cb();return}fetch("tr_"+l
 {const _sc=stChapters;stChapters=function(a){const ch=_sc.apply(this,arguments);const T=TRD[S.lang];if(!T||S.lang=="en")return ch;const id=a[0];
  return ch.map(c=>{const k=id+"|"+(c._intro?"_intro":c.t);return T[k]?Object.assign({},c,{h:T[k],_tr:1}):c})}}
 
+// ---------- round 15: one reading voice (female / male) for everything; natural voices first ----------
+const VF15=/female|woman|zira|aria|jenny|samantha|karen|moira|tessa|fiona|victoria|susan|hazel|heera|kalpana|swara|neerja|pallavi|lekha|veena|aditi|raveena|priya|kajal|shruti|ananya|sangeeta|sapna|vani|kavya|shreya|allison|emma|sonia|libby|natasha|clara|ava\b/i;
+const VM15=/(^|[^e])male|david|mark\b|guy\b|daniel|alex\b|fred\b|ravi\b|hemant|madhur|valluvar|prabhat|rishi|arjun|aaron|oliver|ryan\b|william|thomas|james\b/i;
+const VQ15=v=>/natural|neural|premium|enhanced|online|wavenet|siri/i.test(v.name)?3:/google/i.test(v.name)?2:0;
+const L15={en:["Reading voice","Female","Male","Stories, lessons and Arabic are all read in this voice."],
+ ta:["வாசிக்கும் குரல்","பெண் குரல்","ஆண் குரல்","கதைகள், பாடங்கள், அரபி அனைத்தும் இந்தக் குரலில் வாசிக்கப்படும்."],
+ hi:["पढ़ने वाली आवाज़","महिला आवाज़","पुरुष आवाज़","कहानियाँ और अरबी, सब इसी आवाज़ में पढ़ी जाएँगी।"]};
+// no school words: the note says what is read, nothing else
+L15.en[3]="Stories, duas and Arabic are all read in this voice.";L15.ta[3]="கதைகள், துஆக்கள், அரபி அனைத்தும் இந்தக் குரலில் வாசிக்கப்படும்.";L15.hi[3]="कहानियाँ, दुआएँ और अरबी, सब इसी आवाज़ में पढ़ी जाएँगी।";
+const l15=k=>(L15[S.lang]||L15.en)[k];
+function setGender15(v){S.vg=v=="m"?"m":"f";S.arg=S.vg;S.cvoice=S.vg=="m"?"buttery":"airy"}
+{const _ld=load;load=function(){const r=_ld.apply(this,arguments);if(!S.v15){S.v15=1;setGender15(S.arg=="m"?"m":"f");S.pitch=1;S.voice={};S.vstyle=""}return r}}
+// the phone voice: the parent's own choice if made, otherwise the most natural voice of the chosen kind
+{const _pv=pickVoice;pickVoice=function(){const vs=langVoices();if(!vs.length){S.pitch=1;return null}
+ const want=(S.voice||{})[S.lang];const ch=want&&vs.find(v=>v.voiceURI==want);if(ch){S.pitch=1;return ch}
+ const G=S.vg=="m"?VM15:VF15,O=S.vg=="m"?VF15:VM15,id=v=>v.name+" "+v.voiceURI;
+ const sc=v=>(G.test(id(v))?5:O.test(id(v))?-5:0)+VQ15(v)+(/IN/i.test(v.lang)?1:0);
+ const best=vs.slice().sort((a,b)=>sc(b)-sc(a))[0];
+ // only when no voice of the chosen kind exists is the pitch moved a little
+ S.pitch=G.test(id(best))?1:(S.vg=="m"?.9:1.12);return best}}
+// Settings › Voice & sound: one clear choice, nothing repeated
+{const _sp=settingsPage;settingsPage=function(){_sp.apply(this,arguments);setTimeout(tidy15,30)}}
+function tidy15(){const wrap=document.querySelector("#view .wrap");if(!wrap||wrap.querySelector("[data-vg]"))return;
+ const grp=wrap.querySelector('.sgrp[data-g="voice"] .sgb');if(!grp)return;
+ const rm=el=>{if(el)el.remove()};const lblOf=el=>{const p=el&&el.previousElementSibling;return p&&p.classList.contains("lbl")?p:null};
+ // 1. the female / male choice sits right under Voice on / off
+ const onoff=grp.querySelector("[data-m]");const seg=onoff&&onoff.closest(".seg2");
+ const box=document.createElement("div");box.innerHTML=`<p class="lbl">${l15(0)}</p><div class="seg2">${[["f",l15(1)],["m",l15(2)]].map(([v,l])=>`<button data-vg="${v}" class="${(S.vg||"f")==v?"on":""}">${l}</button>`).join("")}</div><p class="note">${l15(3)}</p>`;
+ if(seg)seg.after(box);else grp.prepend(box);
+ // 2. the old "Arabic voice: male / female" is now part of the one choice
+ const ag=grp.querySelector("[data-ag]");if(ag){const s=ag.closest(".seg2");const card=s.closest(".card");rm(lblOf(s));rm(card&&card.querySelector("h3"));rm(s)}
+ // 3. repeated or confusing controls: voice style, pitch, a second test button, a second voice list
+ const vst=grp.querySelector("[data-vst]");if(vst){const s=vst.closest(".seg2");rm(lblOf(s));rm(s)}
+ const pit=grp.querySelector("#vpitch");if(pit){rm(lblOf(pit));rm(pit)}
+ rm(grp.querySelector("#vtest"));
+ grp.querySelectorAll("[data-cvv],[data-dvv]").forEach(b=>{const l=b.closest(".vlist");if(l){rm(lblOf(l));rm(l)}});
+ grp.querySelectorAll(".vstudio > p.lbl").forEach(p=>{if(!p.nextElementSibling)p.remove()});
+ const cv=grp.querySelector("[data-cv]");if(cv){const s=cv.closest(".seg2");rm(lblOf(s));rm(s)}
+ const st=grp.querySelector(".vstudio");if(st){rm(st.querySelector("h3"));const sub=st.querySelector("p.sub");rm(sub)}
+ grp.querySelectorAll("p.note").forEach(n=>{if(!n.textContent.trim())n.remove()});
+ grp.querySelectorAll("[data-vg]").forEach(b=>b.onclick=()=>{grp.querySelectorAll("[data-vg]").forEach(x=>x.classList.toggle("on",x==b));setGender15(b.dataset.vg);S.voice={};save();
+  speakSeq([[t("testLine"),"ui"],["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","ar"]])});
+ // a parent who picks one exact phone voice keeps it
+ const vsel=grp.querySelector("#vsel");if(vsel){const o=vsel.onchange;vsel.onchange=e=>{o&&o(e);S.vsrc="device";save()}}}
+try{window.__ilm&&Object.assign(window.__ilm,{pv:()=>pickVoice(),vs:()=>voices})}catch(e){}
+
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";window._routing=_h;setTimeout(()=>{if(window._routing===_h)window._routing=null},0);if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
  stop();const h=location.hash.slice(1)||"home";applyLang();
