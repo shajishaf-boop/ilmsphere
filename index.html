@@ -7054,7 +7054,7 @@ function prophetize15(root,lang){const P=PN15[lang];if(!P||!root)return;
 I.spkOff='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path d="M3 3l18 18" stroke-width="2.2"/></svg>';
 let SB16=null,SBT16=0,SBI16=0,CT16=0;
 if(window.ctSpeak){const _c=window.ctSpeak;window.ctSpeak=function(){CT16++;let p;try{p=_c.apply(this,arguments)}catch(e){CT16--;throw e}return Promise.resolve(p).finally(()=>{CT16--})}}
-function busy16(){try{if(SS&&(SS.speaking||SS.pending))return true}catch(e){}if(CT16>0)return true;if(window.AUD&&!AUD.paused&&!AUD.ended)return true;if(window.REC16&&!REC16.paused&&!REC16.ended)return true;return false}
+function busy16(){try{if(SS&&(SS.speaking||SS.pending))return true}catch(e){}if(CT16>0)return true;if(window.AUD&&!AUD.paused&&!AUD.ended)return true;if(window.REC16&&!REC16.paused&&!REC16.ended)return true;if(RCUR16)return true;return false}
 function isSpk16(b){return b&&b.id!="voicebtn"&&!b.closest("#pbar,.pbar")&&!!b.querySelector("svg path[d^='M4 9v6h4l5 4V5L8 9zM16 9']")}
 function off16(){const b=SB16;SB16=null;clearInterval(SBT16);if(!b)return;b.classList.remove("sp16on");const s=b.querySelector("svg.sp16x");if(s)s.outerHTML=I.spk}
 function on16(b){off16();SB16=b;b.classList.add("sp16on");const s=b.querySelector("svg path[d^='M4 9v6h4l5 4V5L8 9zM16 9']");if(s){const svg=s.closest("svg");svg.outerHTML=I.spkOff.replace("<svg ",'<svg class="sp16x" ')}
@@ -7103,17 +7103,21 @@ function norm16(s){return String(s||"").replace(/\s+/g," ").trim()}
 function rkey16(lang,s){s=norm16(s);let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return lang+"_"+h.toString(36)+"_"+s.length}
 window.REC16=new Audio();REC16.preload="auto";
 const RIDX16={};let RCUR16=null;
-function loadIdx16(g,lang){const id=g+lang;if(RIDX16[id]!==undefined||!/^https?:/.test(location.protocol))return;RIDX16[id]=null;
- fetch("audio/"+g+"/"+lang+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)RIDX16[id]=new Set(j.keys)}).catch(()=>{})}
+const PIDX16={};
+function loadIdx16(g,lang){const id=g+lang;if(PIDX16[id])return PIDX16[id];if(!/^https?:/.test(location.protocol)){RIDX16[id]=null;return PIDX16[id]=Promise.resolve()}
+ return PIDX16[id]=Promise.race([fetch("audio/"+g+"/"+lang+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{RIDX16[id]=j&&j.keys?new Set(j.keys):null}).catch(()=>{RIDX16[id]=null}),new Promise(r=>setTimeout(()=>{if(RIDX16[id]===undefined)RIDX16[id]=null;r()},2500))])}
 function g16(){return S.vg=="m"?"m":"f"}
 if(SS&&SS.speak){
  const _sp=SS.speak.bind(SS),_cn=SS.cancel.bind(SS),_pa=SS.pause.bind(SS),_re=SS.resume.bind(SS);
  const finish=(u,how)=>{if(RCUR16!==u)return;RCUR16=null;try{how=="end"?(u.onend&&u.onend({type:"end"})):(u.onerror&&u.onerror({type:"error",error:"interrupted"}))}catch(e){}};
  SS.speak=function(u){const lang=String(u&&u.lang||"").slice(0,2).toLowerCase();
   if(window.__cap&&/^(en|ta|hi)$/.test(lang))__cap.push([lang,norm16(u.text)]);
-  const idx=RIDX16[g16()+lang];if(idx===undefined&&/^(en|ta|hi)$/.test(lang))loadIdx16(g16(),lang);
-  if(idx&&/^(en|ta|hi)$/.test(lang)&&!(S.mute)){const k=rkey16(lang,u.text);if(idx.has(k)){
-   if(RCUR16)finish(RCUR16,"cut");RCUR16=u;REC16.src="audio/"+g16()+"/"+k+".mp3";REC16.playbackRate=Math.max(.6,Math.min(1.4,(S.rate||.9)/.9));
+  if(!/^(en|ta|hi)$/.test(lang)||S.mute)return _sp(u);
+  const g=g16(),id=g+lang;
+  if(RIDX16[id]===undefined){RCUR16=u;loadIdx16(g,lang).then(()=>{if(RCUR16!==u)return;RCUR16=null;SS.speak(u)});return}
+  const idx=RIDX16[id];
+  if(idx){const k=rkey16(lang,u.text);if(idx.has(k)){
+   if(RCUR16)finish(RCUR16,"cut");RCUR16=u;REC16.src="audio/"+g+"/"+k+".mp3";REC16.playbackRate=Math.max(.6,Math.min(1.4,(S.rate||.9)/.9));
    REC16.onended=()=>finish(u,"end");REC16.onerror=()=>{if(RCUR16!==u)return;RCUR16=null;_sp(u)};
    const p=REC16.play();if(p&&p.catch)p.catch(()=>{if(RCUR16!==u)return;RCUR16=null;_sp(u)});return}}
   return _sp(u)};
@@ -7122,7 +7126,7 @@ if(SS&&SS.speak){
  SS.resume=function(){if(RCUR16)try{REC16.play()}catch(e){}return _re()};
  try{const pd=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(SS),"speaking");if(pd&&pd.get)Object.defineProperty(SS,"speaking",{configurable:true,get(){return !!(RCUR16&&!REC16.paused)||pd.get.call(SS)}})}catch(e){}
 }
-try{["en","ta","hi"].includes(S.lang)&&loadIdx16(g16(),S.lang)}catch(e){}
+setTimeout(()=>{try{["en","ta","hi"].includes(S.lang)&&loadIdx16(g16(),S.lang)}catch(e){}},800);
 if(window.__ilm){window.__ilm.rkey=rkey16;window.__ilm.rec=()=>({src:REC16.src,paused:REC16.paused,cur:!!RCUR16})}
 
 // ---------- router ----------
