@@ -7103,15 +7103,15 @@ function norm16(s){return String(s||"").replace(/\s+/g," ").trim()}
 function rkey16(lang,s){s=norm16(s);let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return lang+"_"+h.toString(36)+"_"+s.length}
 window.REC16=new Audio();REC16.preload="auto";
 const RIDX16={};let RCUR16=null;
-function loadIdx16(g){if(RIDX16[g]!==undefined||!/^https?:/.test(location.protocol))return;RIDX16[g]=null;
- fetch("audio/"+g+"/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)RIDX16[g]=new Set(j.keys)}).catch(()=>{})}
+function loadIdx16(g,lang){const id=g+lang;if(RIDX16[id]!==undefined||!/^https?:/.test(location.protocol))return;RIDX16[id]=null;
+ fetch("audio/"+g+"/"+lang+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)RIDX16[id]=new Set(j.keys)}).catch(()=>{})}
 function g16(){return S.vg=="m"?"m":"f"}
 if(SS&&SS.speak){
  const _sp=SS.speak.bind(SS),_cn=SS.cancel.bind(SS),_pa=SS.pause.bind(SS),_re=SS.resume.bind(SS);
  const finish=(u,how)=>{if(RCUR16!==u)return;RCUR16=null;try{how=="end"?(u.onend&&u.onend({type:"end"})):(u.onerror&&u.onerror({type:"error",error:"interrupted"}))}catch(e){}};
  SS.speak=function(u){const lang=String(u&&u.lang||"").slice(0,2).toLowerCase();
   if(window.__cap&&/^(en|ta|hi)$/.test(lang))__cap.push([lang,norm16(u.text)]);
-  const idx=RIDX16[g16()];
+  const idx=RIDX16[g16()+lang];if(idx===undefined&&/^(en|ta|hi)$/.test(lang))loadIdx16(g16(),lang);
   if(idx&&/^(en|ta|hi)$/.test(lang)&&!(S.mute)){const k=rkey16(lang,u.text);if(idx.has(k)){
    if(RCUR16)finish(RCUR16,"cut");RCUR16=u;REC16.src="audio/"+g16()+"/"+k+".mp3";REC16.playbackRate=Math.max(.6,Math.min(1.4,(S.rate||.9)/.9));
    REC16.onended=()=>finish(u,"end");REC16.onerror=()=>{if(RCUR16!==u)return;RCUR16=null;_sp(u)};
@@ -7122,7 +7122,8 @@ if(SS&&SS.speak){
  SS.resume=function(){if(RCUR16)try{REC16.play()}catch(e){}return _re()};
  try{const pd=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(SS),"speaking");if(pd&&pd.get)Object.defineProperty(SS,"speaking",{configurable:true,get(){return !!(RCUR16&&!REC16.paused)||pd.get.call(SS)}})}catch(e){}
 }
-loadIdx16("f");loadIdx16("m");
+try{["en","ta","hi"].includes(S.lang)&&loadIdx16(g16(),S.lang)}catch(e){}
+if(window.__ilm){window.__ilm.rkey=rkey16;window.__ilm.rec=()=>({src:REC16.src,paused:REC16.paused,cur:!!RCUR16})}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";window._routing=_h;setTimeout(()=>{if(window._routing===_h)window._routing=null},0);if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");

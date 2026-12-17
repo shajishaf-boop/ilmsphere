@@ -1,0 +1,53 @@
+name: make-voices
+on:
+  workflow_dispatch:
+    inputs:
+      gender:
+        description: "f = female, m = male"
+        default: "f"
+  push:
+    paths: ['voice/texts.json']
+permissions:
+  contents: write
+concurrency: { group: voices, cancel-in-progress: false }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, ta, hi]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts && (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg))
+      - name: Make recordings
+        env:
+          LANGS: ${{ matrix.lang }}
+          PAR: "5"
+        run: python -u voice/make.py ${{ github.event.inputs.gender || 'f' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rec-${{ matrix.lang }}
+          path: audio/${{ github.event.inputs.gender || 'f' }}/${{ matrix.lang }}_*.mp3
+          if-no-files-found: ignore
+          retention-days: 3
+  save:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rec-*
+          merge-multiple: true
+          path: audio/${{ github.event.inputs.gender || 'f' }}
+      - name: Write lists and save
+        run: |
+          G=${{ github.event.inputs.gender || 'f' }}
+          python3 voice/lists.py "$G"
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add audio && git commit -qm "Voice recordings ($G)" && git pull -q --rebase && git push || echo "nothing new"
