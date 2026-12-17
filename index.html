@@ -7023,6 +7023,10 @@ function tidy15(){const wrap=document.querySelector("#view .wrap");if(!wrap||wra
  // a parent who picks one exact phone voice keeps it
  const vsel=grp.querySelector("#vsel");if(vsel){const o=vsel.onchange;vsel.onchange=e=>{o&&o(e);S.vsrc="device";save()}}}
 try{window.__ilm&&Object.assign(window.__ilm,{pv:()=>pickVoice(),vs:()=>voices})}catch(e){}
+// ---------- Prophet before every prophet's name in the story titles (English; Tamil and Hindi already say நபி / नबी) ----------
+{const _stp=stParts;stParts=function(c){const p=_stp.apply(this,arguments);if(S.lang!="en"||!p||!p.name)return p;
+ const s=String(c.t||"").replace(/^Month \d+\s*[—-]\s*/,"").replace(/^.*?Chapter \d+:\s*/,"");
+ if(/^Prophet /.test(s)&&!/^Prophet /.test(p.name))p.name="Prophet "+p.name;return p}}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";window._routing=_h;setTimeout(()=>{if(window._routing===_h)window._routing=null},0);if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
