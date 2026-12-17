@@ -7027,6 +7027,25 @@ try{window.__ilm&&Object.assign(window.__ilm,{pv:()=>pickVoice(),vs:()=>voices})
 {const _stp=stParts;stParts=function(c){const p=_stp.apply(this,arguments);if(S.lang!="en"||!p||!p.name)return p;
  const s=String(c.t||"").replace(/^Month \d+\s*[—-]\s*/,"").replace(/^.*?Chapter \d+:\s*/,"");
  if(/^Prophet /.test(s)&&!/^Prophet /.test(p.name))p.name="Prophet "+p.name;return p}}
+// ---------- Prophet before every prophet's name inside the Prophet Stories text (English, Tamil, Hindi) ----------
+const PN15={en:{p:"Prophet ",n:"Adam|Idris|Nuh|Hud|Salih|Ibrahim|Ismail|Ishaq|Lut|Yaqub|Yusuf|Ayyub|Shu'ayb|Musa|Harun|Dawud|Sulaiman|Ilyas|Al-Yasa|Dhu'l-kifl|Yunus|Zakariya|Yahya|Isa|Shith|Muhammad",
+  L:"A-Za-z'’", skip:/(Prophet|prophet|Prophets|prophets|ibn|Ibn|bin|bint|Bani|Banu)\s*$/},
+ ta:{p:"நபி ",n:"ஆதம|இத்ரீஸ|நூஹ|ஹூத|ஸாலிஹ|இப்ராஹீம|இஸ்மாயீல|இஸ்ஹாக|லூத|யஃகூப|யூசுஃப|அய்யூப|ஷுஐப|மூஸா|ஹாரூன|தாவூத|ஸுலைமான|இல்யாஸ|அல்யஸஃ|துல்கிஃப்ல|யூனுஸ|ஜகரிய்யா|யஹ்யா|ஈஸா|ஷீத்",
+  L:"\\u0B80-\\u0BFF", skip:/(நபி|நபிமார்|நபிமார்களான|இப்னு|பின்த்)\s*$/},
+ hi:{p:"नबी ",n:"आदम|इदरीस|नूह|हूद|सालेह|इब्राहीम|इस्माईल|इस्हाक़|लूत|याक़ूब|यूसुफ़|अय्यूब|शुऐब|मूसा|हारून|दाऊद|सुलैमान|इलियास|अल-यसा|ज़ुल-किफ़्ल|यूनुस|ज़करिया|यह्या|ईसा|शीस|मुहम्मद",
+  L:"\\u0900-\\u097F", skip:/(नबी|नबियों|पैग़म्बर|इब्ने|बिन्त)\s*$/}};
+function prophetize15(root,lang){const P=PN15[lang];if(!P||!root)return;
+ const tail=lang=="ta"?"":lang=="en"?"(?![A-Za-z])":`(?![${P.L}])`;const rx=new RegExp(`(^|[^${P.L}])(${P.n})${tail}`,"g");
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{const pe=n.parentElement;if(!pe||pe.closest(".arq,.rvn,.hon,[dir=rtl],.stbanner"))return;const s=n.nodeValue;
+  // the text just before this node, so "Prophet" at the end of the previous piece is seen
+  let prev="";let q=n.previousSibling;while(q&&prev.length<20){prev=(q.textContent||"")+prev;q=q.previousSibling}
+  const out=s.replace(rx,(m,a,name,off)=>{const before=(prev+s.slice(0,off)+a);if(P.skip.test(before))return m;
+   if(lang=="en"&&/^\s+ibn\b/.test(s.slice(off+m.length)))return m;return a+P.p+name});
+  if(out!==s)n.nodeValue=out})}
+{const _sr2=storyRead;storyRead=function(id,k){_sr2.apply(this,arguments);if(id!="prophets")return;let n=0;
+ const iv=setInterval(()=>{const bx=document.getElementById("bx");if(bx||++n>60)clearInterval(iv);if(!bx||bx.dataset.pfx)return;bx.dataset.pfx=1;
+  try{prophetize15(bx,S.lang)}catch(e){}},50)}}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";window._routing=_h;setTimeout(()=>{if(window._routing===_h)window._routing=null},0);if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
