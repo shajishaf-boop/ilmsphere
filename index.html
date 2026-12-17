@@ -7130,6 +7130,16 @@ setTimeout(()=>{try{["en","ta","hi"].includes(S.lang)&&loadIdx16(g16(),S.lang)}c
 if(window.__ilm){window.__ilm.rkey=rkey16;window.__ilm.rec=()=>({src:REC16.src,paused:REC16.paused,cur:!!RCUR16})}
 // ---------- 4. Lesson title in Arabic (e.g. التجويد) stays plain: tajweed colours are for Qur'an text, not headings ----------
 {const _tje=tjEverywhere;tjEverywhere=function(){document.querySelectorAll("#view h1 + p.ar, #view h1 + .ar").forEach(p=>{if(!p.dataset.tjd)p.dataset.tjd=1});return _tje.apply(this,arguments)}}
+// ---------- 5. Tajweed colours only where the Qur'an is recited or tajweed is taught; all other Arabic (duas, kalimas, hadith, phrases, titles, words) stays plain ----------
+const TJOK16=/^(tj-|qd-|surah-|sl-|jg-)|^(tajweed|makharij|juz|ac-juz|kursi|says|quran|ac-quran|mem|basics|letter-quiz)$/;
+function plainAr16(){const h=(location.hash||"").slice(1);const ok=TJOK16.test(h);
+ document.querySelectorAll("#view span.tj").forEach(t=>{
+  if(t.closest(".ayah,.mushaf,.mpin,.say-card"))return;
+  if(ok&&!t.closest("h1,h2,h3,h1 + p.ar,.sar,.stbanner,.rdh,.ahero"))return;
+  if(h=="family"&&t.closest(".qt"))return; // Surah of the day
+  const p=t.parentNode;p.replaceChild(document.createTextNode(t.textContent),t);p.normalize()})}
+{const _tje2=tjEverywhere;tjEverywhere=function(){const r=_tje2.apply(this,arguments);plainAr16();return r}}
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;plainAr16()})}).observe(document.body,{childList:true,subtree:true})}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";window._routing=_h;setTimeout(()=>{if(window._routing===_h)window._routing=null},0);if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
