@@ -6845,7 +6845,7 @@ for(const lg of ["en","ta","hi"]){if(UI[lg]){UI[lg].arVoice=L12[lg].arVoiceNote;
 // ---------- 4. story reader: play / pause / stop, and no tick at the end ----------
 {const _sr=storyRead;storyRead=function(id,k){_sr.apply(this,arguments);let n=0;const iv=setInterval(()=>{const bx=document.getElementById("bx");if(bx||++n>60)clearInterval(iv);if(!bx)return;
   const ls=document.getElementById("lsn");if(ls)ls.remove();const bn=document.querySelector(".stbanner");if(bn&&!document.getElementById("stp"))bn.insertAdjacentHTML("afterend",playerBar("stp"));
-  bindPlayer("stp",()=>[...bx.querySelectorAll("p,li,h3,h4")].filter(e=>e.textContent.trim()).map(el=>({el,parts:splitMix(el.textContent)})));},50)}}
+  bindPlayer("stp",()=>{const all=[...bx.querySelectorAll("p,li,h2,h3,h4,div.p,blockquote")];return all.filter(e=>e.textContent.trim()&&!all.some(o=>o!==e&&o.contains(e))).map(el=>({el,parts:splitMix(el.textContent)}))});},50)}}
 
 // ---------- 5. Islam for Kids: the card stays still; arrows turn the page; play / pause / stop ----------
 {const _bv=bookView;bookView=function(L0,back){_bv.apply(this,arguments);try{setTab("cat-f")}catch(e){}
