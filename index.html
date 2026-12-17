@@ -1382,6 +1382,9 @@ header .icb{min-width:40px}
 .hon{font-size:max(11.5px,.82em)}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .srh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sp16on{background:var(--pri)!important;color:#fff!important;box-shadow:0 0 0 4px rgba(124,58,237,.18)}.btn.sp16on{color:#fff!important}
+.tg svg.sp16e,.tg svg.sp16x{width:18px;height:18px;vertical-align:-4px}
+.obpic.ob16{box-shadow:0 12px 28px rgba(15,23,42,.18)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IlmSphere"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#6D28D9"></head>
 <body>
@@ -6034,7 +6037,7 @@ function bindPlayer(id,list){const bar=$("#"+id);if(!bar)return;let k=0,state="i
  const mark=()=>{$$(".playing").forEach(x=>x.classList.remove("playing"));const it=list()[k];if(it&&it.el){it.el.classList.add("playing");it.el.scrollIntoView({behavior:"smooth",block:"center"})}};
  const next=()=>{if(state!="play")return;const L=list();if(k>=L.length){state="idle";k=0;$$(".playing").forEach(x=>x.classList.remove("playing"));paint();return}mark();speakSeq(L[k].parts,()=>{if(state!="play")return;k++;setTimeout(next,350)})};
  const paint=()=>{bar.querySelector('[data-p="play"] span').textContent=state=="play"?t("plOn"):state=="pause"?t("plResume"):t("plAll");bar.classList.toggle("on",state=="play")};
- bar.querySelector('[data-p="play"]').onclick=()=>{if(state=="pause"){state="play";try{window.CTTS&&CTTS.resume()}catch(e){}try{SS.resume()}catch(e){}paint();return}state="play";paint();next()};
+ bar.querySelector('[data-p="play"]').onclick=()=>{if(state=="play"){bar.querySelector('[data-p="stop"]').click();return}if(state=="pause"){state="play";try{window.CTTS&&CTTS.resume()}catch(e){}try{SS.resume()}catch(e){}paint();return}state="play";paint();next()};
  bar.querySelector('[data-p="pause"]').onclick=()=>{if(state!="play")return;state="pause";try{window.CTTS&&CTTS.pause()}catch(e){}try{SS.pause()}catch(e){}paint()};
  bar.querySelector('[data-p="stop"]').onclick=()=>{state="idle";k=0;stop();try{SS.resume()}catch(e){}$$(".playing").forEach(x=>x.classList.remove("playing"));paint()}}
 // ---------- 99 Names, in the style of the name cards ----------
@@ -7046,6 +7049,80 @@ function prophetize15(root,lang){const P=PN15[lang];if(!P||!root)return;
 {const _sr2=storyRead;storyRead=function(id,k){_sr2.apply(this,arguments);if(id!="prophets")return;let n=0;
  const iv=setInterval(()=>{const bx=document.getElementById("bx");if(bx||++n>60)clearInterval(iv);if(!bx||bx.dataset.pfx)return;bx.dataset.pfx=1;
   try{prophetize15(bx,S.lang)}catch(e){}},50)}}
+
+// ---------- 1. Sound buttons: tap to play, tap again to stop (speaker with a cut line while playing) ----------
+I.spkOff='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path d="M3 3l18 18" stroke-width="2.2"/></svg>';
+let SB16=null,SBT16=0,SBI16=0,CT16=0;
+if(window.ctSpeak){const _c=window.ctSpeak;window.ctSpeak=function(){CT16++;let p;try{p=_c.apply(this,arguments)}catch(e){CT16--;throw e}return Promise.resolve(p).finally(()=>{CT16--})}}
+function busy16(){try{if(SS&&(SS.speaking||SS.pending))return true}catch(e){}if(CT16>0)return true;if(window.AUD&&!AUD.paused&&!AUD.ended)return true;if(window.REC16&&!REC16.paused&&!REC16.ended)return true;return false}
+function isSpk16(b){return b&&b.id!="voicebtn"&&!b.closest("#pbar,.pbar")&&!!b.querySelector("svg path[d^='M4 9v6h4l5 4V5L8 9zM16 9']")}
+function off16(){const b=SB16;SB16=null;clearInterval(SBT16);if(!b)return;b.classList.remove("sp16on");const s=b.querySelector("svg.sp16x");if(s)s.outerHTML=I.spk}
+function on16(b){off16();SB16=b;b.classList.add("sp16on");const s=b.querySelector("svg path[d^='M4 9v6h4l5 4V5L8 9zM16 9']");if(s){const svg=s.closest("svg");svg.outerHTML=I.spkOff.replace("<svg ",'<svg class="sp16x" ')}
+ const t0=Date.now();SBI16=0;SBT16=setInterval(()=>{if(!SB16||!document.contains(SB16)){off16();return}
+  if(busy16()){SBI16=0;return}if(Date.now()-t0<1600)return;if(++SBI16>=3)off16()},250)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;
+ if(b.classList.contains("sp16on")){e.stopImmediatePropagation();e.preventDefault();stop();off16();return}
+ if(!isSpk16(b))return;setTimeout(()=>{if(S.mute&&!busy16()){off16();return}on16(b)},0)},true);
+{const _st=stop;stop=function(){const r=_st.apply(this,arguments);if(SB16&&!document.contains(SB16))off16();return r}}
+window.addEventListener("hashchange",()=>{if(SB16)off16()});
+
+// ---------- 2. Start-up tour: calm pictures in place of the cartoon scenes ----------
+const OB16={
+ 2:{a:"#1E3A5F",b:"#2A7F8F",ic:'<path d="M-46 -14q23-12 46 0v50q-23-12-46 0z M46 -14q-23-12-46 0v50q23-12 46 0z"/><path d="M-36 -2q13-6 26 0M-36 10q13-6 26 0M10 -2q13-6 26 0M10 10q13-6 26 0" opacity=".7"/><path d="M-30 44l30 14 30-14M-22 58l-10 8M22 58l10 8"/>'},
+ 3:{a:"#23395B",b:"#406E8E",ic:'<path d="M-40 52v-34h80v34M-52 52h104"/><path d="M-26 18q0-36 26-44q26 8 26 44"/><path d="M0 -26v-6"/><path d="M2 -42a4 4 0 1 0 0 6a3.2 3.2 0 1 1 0-6z" fill="#E9C46A" stroke="#E9C46A" stroke-width="1"/><path d="M-8 52v-18a8 8 0 0 1 16 0v18"/><path d="M52 52v-58h12v58M50 -6h16M52 -6l6-14 6 14"/><path d="M60 -30a4 4 0 1 0 0 6a3.2 3.2 0 1 1 0-6z" fill="#E9C46A" stroke="#E9C46A" stroke-width="1"/>'},
+ 4:{a:"#2E3A6B",b:"#5468A8",ic:'<path d="M-46 52h92"/><rect x="-40" y="20" width="16" height="32" rx="3"/><rect x="-16" y="4" width="16" height="48" rx="3"/><rect x="8" y="-12" width="16" height="64" rx="3"/><path d="M42 -40l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#E9C46A" stroke="#E9C46A"/>'},
+ 7:{a:"#1F4E5F",b:"#3C8D93",ic:'<path d="M-60 40h120"/><path d="M-36 40a36 36 0 0 1 72 0"/><path d="M0 -14v-14M-30 -2l-9-9M30 -2l9-9M-46 24h-12M46 24h12"/><path d="M-30 54h60M-18 66h36" opacity=".6"/>'}};
+function obPic16(step){const o=OB16[step];if(!o)return"";const id="ob16"+step;
+ return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o.a}"/><stop offset="1" stop-color="${o.b}"/></linearGradient>
+ <pattern id="${id}p" width="40" height="40" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="1"><rect x="10" y="10" width="20" height="20"/><rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)"/><circle cx="0" cy="0" r="4"/><circle cx="40" cy="40" r="4"/><circle cx="40" cy="0" r="4"/><circle cx="0" cy="40" r="4"/></g></pattern>
+ <radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+ <rect width="400" height="200" fill="url(#${id}g)"/><rect width="400" height="200" fill="url(#${id}p)"/><circle cx="200" cy="100" r="120" fill="url(#${id}r)"/>
+ <path d="M340 34a16 16 0 1 0 12 26a13 13 0 1 1-12-26z" fill="#E9C46A" opacity=".9"/>
+ <circle cx="200" cy="100" r="70" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".25"/>
+ <g transform="translate(200 100) scale(.92)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${o.ic}</g></svg>`}
+{const _ob=onboarding;onboarding=function(step){const r=_ob.apply(this,arguments);const s=step||1;
+ const p=document.querySelector(".ob .obpic");if(p&&OB16[s]){p.innerHTML=obPic16(s);p.classList.add("ob16")}
+ if(s==7){const h=document.querySelector(".ob h1");if(h)h.textContent=h.textContent.replace(/[,،]\s*([!！])$/,"$1")}
+ return r}}
+if(window.__ilm)window.__ilm.ob=s=>onboarding(s);
+// buttons written with a 🔊 emoji get the same speaker icon, so they toggle like the rest
+function spkEmoji16(){document.querySelectorAll("#view button").forEach(b=>{const n=b.firstChild;if(n&&n.nodeType==3&&/^\s*🔊/.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/^\s*🔊\s*/," ");b.insertAdjacentHTML("afterbegin",I.spk.replace("<svg ",'<svg class="sp16e" '))}})}
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;spkEmoji16()})}).observe(document.body,{childList:true,subtree:true})}
+// test hook: every page address that holds readable text
+if(window.__ilm)window.__ilm.routes=cb=>loadAcad(()=>{const r=[];
+ ACADS.forEach(a=>{r.push("ac-"+a[0]);let n=0;try{n=chaptersOf(a).length}catch(e){}for(let k=0;k<n;k++)r.push("rd-"+a[0]+"-"+k)});
+ TAJWEED.forEach(x=>r.push("tj-"+x.id));DEEN.forEach(x=>r.push("topic-"+x.id));ADAB.forEach(x=>r.push("adab-"+x.id));PILLARS.forEach(x=>r.push("pillar-"+x.id));IMAN.forEach(x=>r.push("iman-"+x.id));QAIDA.forEach(x=>r.push("qd-"+x.id));
+ PROPHETS.forEach(x=>r.push("story-"+x.id));Object.keys(FILMS).forEach(x=>r.push("story-"+x));Object.keys(CATS).forEach(x=>r.push("cat-"+x));
+ ["home","academies","stories","tajweed","makharij","family","deen","quran","salah","juz","wudu","pray","duas","kalimas","basics","pillars","seerah","hadith","adab","calendar","deeds","kursi","iman","says","hajj-steps","names","games","dict","wordbook"].forEach(x=>r.push(x));
+ cb([...new Set(r)])});
+
+// ---------- 3. Natural recorded voice for English, Tamil and Hindi (Arabic keeps its current voice) ----------
+// Every sentence the app reads goes through speechSynthesis.speak. If a recording of that exact sentence exists
+// (audio/f or audio/m, made with free neural voices), it plays instead; otherwise the device voice reads it as before.
+function norm16(s){return String(s||"").replace(/\s+/g," ").trim()}
+function rkey16(lang,s){s=norm16(s);let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return lang+"_"+h.toString(36)+"_"+s.length}
+window.REC16=new Audio();REC16.preload="auto";
+const RIDX16={};let RCUR16=null;
+function loadIdx16(g){if(RIDX16[g]!==undefined||!/^https?:/.test(location.protocol))return;RIDX16[g]=null;
+ fetch("audio/"+g+"/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)RIDX16[g]=new Set(j.keys)}).catch(()=>{})}
+function g16(){return S.vg=="m"?"m":"f"}
+if(SS&&SS.speak){
+ const _sp=SS.speak.bind(SS),_cn=SS.cancel.bind(SS),_pa=SS.pause.bind(SS),_re=SS.resume.bind(SS);
+ const finish=(u,how)=>{if(RCUR16!==u)return;RCUR16=null;try{how=="end"?(u.onend&&u.onend({type:"end"})):(u.onerror&&u.onerror({type:"error",error:"interrupted"}))}catch(e){}};
+ SS.speak=function(u){const lang=String(u&&u.lang||"").slice(0,2).toLowerCase();
+  if(window.__cap&&/^(en|ta|hi)$/.test(lang))__cap.push([lang,norm16(u.text)]);
+  const idx=RIDX16[g16()];
+  if(idx&&/^(en|ta|hi)$/.test(lang)&&!(S.mute)){const k=rkey16(lang,u.text);if(idx.has(k)){
+   if(RCUR16)finish(RCUR16,"cut");RCUR16=u;REC16.src="audio/"+g16()+"/"+k+".mp3";REC16.playbackRate=Math.max(.6,Math.min(1.4,(S.rate||.9)/.9));
+   REC16.onended=()=>finish(u,"end");REC16.onerror=()=>{if(RCUR16!==u)return;RCUR16=null;_sp(u)};
+   const p=REC16.play();if(p&&p.catch)p.catch(()=>{if(RCUR16!==u)return;RCUR16=null;_sp(u)});return}}
+  return _sp(u)};
+ SS.cancel=function(){if(RCUR16){const u=RCUR16;try{REC16.pause()}catch(e){}finish(u,"cut")}return _cn()};
+ SS.pause=function(){if(RCUR16)try{REC16.pause()}catch(e){}return _pa()};
+ SS.resume=function(){if(RCUR16)try{REC16.play()}catch(e){}return _re()};
+ try{const pd=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(SS),"speaking");if(pd&&pd.get)Object.defineProperty(SS,"speaking",{configurable:true,get(){return !!(RCUR16&&!REC16.paused)||pd.get.call(SS)}})}catch(e){}
+}
+loadIdx16("f");loadIdx16("m");
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";window._routing=_h;setTimeout(()=>{if(window._routing===_h)window._routing=null},0);if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
