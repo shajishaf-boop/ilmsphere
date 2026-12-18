@@ -7051,7 +7051,7 @@ function prophetize15(root,lang){const P=PN15[lang];if(!P||!root)return;
   try{prophetize15(bx,S.lang)}catch(e){}},50)}}
 
 // ---------- 1. Sound buttons: tap to play, tap again to stop (speaker with a cut line while playing) ----------
-I.spkOff='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path d="M3 3l18 18" stroke-width="2.2"/></svg>';
+I.spkOff='<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Stop"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>';
 let SB16=null,SBT16=0,SBI16=0,CT16=0;
 if(window.ctSpeak){const _c=window.ctSpeak;window.ctSpeak=function(){CT16++;let p;try{p=_c.apply(this,arguments)}catch(e){CT16--;throw e}return Promise.resolve(p).finally(()=>{CT16--})}}
 function busy16(){try{if(SS&&(SS.speaking||SS.pending))return true}catch(e){}if(CT16>0)return true;if(window.AUD&&!AUD.paused&&!AUD.ended)return true;if(window.REC16&&!REC16.paused&&!REC16.ended)return true;if(RCUR16)return true;return false}
@@ -7112,7 +7112,7 @@ if(SS&&SS.speak){
  const finish=(u,how)=>{if(RCUR16!==u)return;RCUR16=null;try{how=="end"?(u.onend&&u.onend({type:"end"})):(u.onerror&&u.onerror({type:"error",error:"interrupted"}))}catch(e){}};
  SS.speak=function(u){const lang=String(u&&u.lang||"").slice(0,2).toLowerCase();
   if(window.__cap&&/^(en|ta|hi)$/.test(lang))__cap.push([lang,norm16(u.text)]);
-  if(!/^(en|ta|hi)$/.test(lang)||S.mute)return _sp(u);
+  if(!/^(en|ta|hi)$/.test(lang)||S.mute||S.vnat===false)return _sp(u);
   const g=g16(),id=g+lang;
   if(RIDX16[id]===undefined){RCUR16=u;loadIdx16(g,lang).then(()=>{if(RCUR16!==u)return;RCUR16=null;SS.speak(u)});return}
   const idx=RIDX16[id];
@@ -7140,6 +7140,19 @@ function plainAr16(){const h=(location.hash||"").slice(1);const ok=TJOK16.test(h
   const p=t.parentNode;p.replaceChild(document.createTextNode(t.textContent),t);p.normalize()})}
 {const _tje2=tjEverywhere;tjEverywhere=function(){const r=_tje2.apply(this,arguments);plainAr16();return r}}
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;plainAr16()})}).observe(document.body,{childList:true,subtree:true})}
+
+// ---------- 6. Settings: Voice type — Natural voice (recorded) or Phone voice ----------
+const L16={en:["Voice type","Natural voice","Phone voice","Natural voice needs internet the first time each part is played. Arabic always uses the phone voice."],
+ ta:["குரல் வகை","இயல்பான குரல்","போன் குரல்","இயல்பான குரலுக்கு, ஒவ்வொரு பகுதியையும் முதல் முறை கேட்கும்போது இணையம் தேவை. அரபி எப்போதும் போன் குரலில் வரும்."],
+ hi:["आवाज़ का प्रकार","असली जैसी आवाज़","फ़ोन की आवाज़","असली जैसी आवाज़ के लिए हर हिस्सा पहली बार सुनते समय इंटरनेट चाहिए। अरबी हमेशा फ़ोन की आवाज़ में होगी।"]};
+function l16(i){return (L16[S.lang]||L16.en)[i]}
+function vtype16(){const g=document.querySelector('#view .sgrp[data-g="voice"] .sgb');if(!g||g.querySelector("[data-vn]"))return;
+ const vg=g.querySelector("[data-vg]");const after=vg?vg.closest(".seg2").nextElementSibling||vg.closest(".seg2"):null;
+ const box=document.createElement("div");const on=S.vnat!==false;
+ box.innerHTML=`<p class="lbl">${l16(0)}</p><div class="seg2"><button data-vn="1" class="${on?"on":""}">${l16(1)}</button><button data-vn="0" class="${on?"":"on"}">${l16(2)}</button></div><p class="note">${l16(3)}</p>`;
+ if(after)after.after(box);else g.prepend(box);
+ box.querySelectorAll("[data-vn]").forEach(b=>b.onclick=()=>{box.querySelectorAll("[data-vn]").forEach(x=>x.classList.toggle("on",x==b));S.vnat=b.dataset.vn=="1";save();stop();speakSeq([[t("testLine"),"ui"]])})}
+{const _sp6=settingsPage;settingsPage=function(){const r=_sp6.apply(this,arguments);setTimeout(vtype16,80);return r}}
 
 // ---------- router ----------
 function route(keepScroll){const _h=location.hash.slice(1)||"home";window._routing=_h;setTimeout(()=>{if(window._routing===_h)window._routing=null},0);if(!navBack){if(NAV[NAV.length-1]!==_h){const k=NAV.lastIndexOf(_h);if(k>=0&&NAV.length-k<=2)NAV.length=k+1;else NAV.push(_h)}if(NAV.length>60)NAV.splice(0,NAV.length-60)}navBack=false;if(_h=="home")NAV.length=0,NAV.push("home");
