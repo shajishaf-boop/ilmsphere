@@ -7057,8 +7057,10 @@ function rkey16(lang,s){s=norm16(s);let h=0x811c9dc5;for(let i=0;i<s.length;i++)
 window.REC16=new Audio();REC16.preload="auto";
 const RIDX16={};let RCUR16=null;
 const PIDX16={};
-function loadIdx16(g,lang){const id=g+lang;if(PIDX16[id])return PIDX16[id];if(!/^https?:/.test(location.protocol)){RIDX16[id]=null;return PIDX16[id]=Promise.resolve()}
- return PIDX16[id]=Promise.race([fetch("audio/"+g+"/"+lang+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{RIDX16[id]=j&&j.keys?new Set(j.keys):null}).catch(()=>{RIDX16[id]=null}),new Promise(r=>setTimeout(()=>{if(RIDX16[id]===undefined)RIDX16[id]=null;r()},2500))])}
+// the website serves the recordings itself; the offline file (opened from the phone) fetches them from the website when online
+const VBASE16=(location.protocol=="file:"||location.protocol=="content:"||location.protocol=="blob:")?"https://shajishaf-boop.github.io/ilmsphere/":"";
+function loadIdx16(g,lang){const id=g+lang;if(PIDX16[id])return PIDX16[id];if(!VBASE16&&!/^https?:/.test(location.protocol)){RIDX16[id]=null;return PIDX16[id]=Promise.resolve()}
+ return PIDX16[id]=Promise.race([fetch(VBASE16+"audio/"+g+"/"+lang+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{RIDX16[id]=j&&j.keys?new Set(j.keys):null}).catch(()=>{RIDX16[id]=null}),new Promise(r=>setTimeout(()=>{if(RIDX16[id]===undefined)RIDX16[id]=null;r()},2500))])}
 function g16(){return S.vg=="m"?"m":"f"}
 if(SS&&SS.speak){
  const _sp=SS.speak.bind(SS),_cn=SS.cancel.bind(SS),_pa=SS.pause.bind(SS),_re=SS.resume.bind(SS);
@@ -7070,7 +7072,7 @@ if(SS&&SS.speak){
   if(RIDX16[id]===undefined){RCUR16=u;loadIdx16(g,lang).then(()=>{if(RCUR16!==u)return;RCUR16=null;SS.speak(u)});return}
   const idx=RIDX16[id];
   if(idx){const k=rkey16(lang,u.text);if(idx.has(k)){
-   if(RCUR16)finish(RCUR16,"cut");RCUR16=u;REC16.src="audio/"+g+"/"+k+".mp3";REC16.playbackRate=Math.max(.6,Math.min(1.4,(S.rate||.9)/.9));
+   if(RCUR16)finish(RCUR16,"cut");RCUR16=u;REC16.src=VBASE16+"audio/"+g+"/"+k+".mp3";REC16.playbackRate=Math.max(.6,Math.min(1.4,(S.rate||.9)/.9));
    REC16.onended=()=>finish(u,"end");REC16.onerror=()=>{if(RCUR16!==u)return;RCUR16=null;_sp(u)};
    const p=REC16.play();if(p&&p.catch)p.catch(()=>{if(RCUR16!==u)return;RCUR16=null;_sp(u)});return}}
   return _sp(u)};
