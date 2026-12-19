@@ -1460,6 +1460,8 @@ window.HON=(function(){
   s=s.replace(/\(may Allah be pleased with (him|her|them)\)/gi,(m,w)=>w.toLowerCase()=="her"?"(Radiyallahu anha)":w.toLowerCase()=="them"?"(Radiyallahu anhum)":"(Radiyallahu anhu)");
   s=rp(s,r.muhammad,(w)=>w.replace(/\s*ﷺ$/,"")+" ⟪"+h.m+"⟫");
   s=s.replace(/\s*ﷺ/g," ⟪"+h.m+"⟫");
+  // "the Prophet" on its own (English) means Prophet Muhammad: full honorific, not when another name follows ("the Prophet Musa")
+  if(lang=="en")s=s.replace(/(?<![\p{L}\p{M}])([Tt]he Prophet(?:['’]s|(?!\s+[A-Z])))(?![\p{L}\p{M}])/gu,(m,w)=>w+" ⟪"+h.m+"⟫");
   s=rp(s,r.prophet,w=>w+" ⟪"+h.p+"⟫");
   s=rp(s,r.allah,w=>lang=="ta"&&skipTa(w)?w:w+" ⟪"+h.a+"⟫");
   s=rp(s,r.ang,w=>w+" ⟪"+h.p+"⟫");s=rp(s,r.wom,w=>w+" ⟪"+h.w+"⟫");s=rp(s,r.sah,w=>w+" ⟪"+h.r+"⟫");s=rp(s,r.sahf,w=>w+" ⟪"+h.f+"⟫");
