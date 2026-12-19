@@ -1422,8 +1422,8 @@ window.HON=(function(){
  // angels take "peace be upon him"; righteous women of the Qur'an "peace be upon her"; companions "radiyallahu anhu / anha"
  const ANG={en:["Jibril","Jibreel","Jibrail","Jibra'il","Mikail","Mika'il","Mikaeel","Israfil","Israfeel"],ta:["ஜிப்ரீல","மீகாயீல","இஸ்ராஃபீல"],hi:["जिब्रील","मीकाईल","इसराफ़ील"]};
  const WOM={en:["Maryam","Hawwa","Asiyah","Asiya","Hajar","Sarah"],ta:["மர்யம","ஹவ்வா","ஆசியா","ஹாஜர","ஸாரா"],hi:["मरयम","हव्वा","आसिया","हाजरा","सारा"]};
- const SAH={en:["Abu Bakr","Umar","Uthman","Ali","Bilal","Talhah","Zubayr","Abdur-Rahman ibn Awf","Sa'd ibn Abi Waqqas","Sa'd","Abu Ubaydah","Sa'eed ibn Zayd","Sa'id ibn Zayd","Khalid ibn al-Walid","Khalid ibn Al-Walid","Hamzah ibn Abdul Muttalib","Mus'ab ibn Umair","Mus'ab","Salman al-Farisi","Salman Al-Farisi","Salman","Abu Hurairah","Abu Hurayrah","Anas ibn Malik","Anas","Ibn Abbas","Ibn Umar","Ibn Mas'ud","Abdullah ibn Mas'ud","Mu'adh","Ammar","Zayd ibn Harithah","Usamah","Al-Hasan","Al-Husayn","Husayn","Abu Dharr","Khabbab","Yasir","Abu Ayyub","Ubayy ibn Ka'b","Sa'd ibn Mu'adh","Hudhayfah","Abu Musa","Amr ibn al-As","Ja'far","Abbas ibn Abdul Muttalib","Al-Abbas"],ta:["அபூபக்ர","உமர","உஸ்மான","அலீ","பிலால"],hi:["अबू बक्र","उमर","उस्मान","अली","बिलाल"]};
- const SAHF={en:["Khadijah","Khadija","Aishah","Aisha","A'ishah","Fatimah","Fatima","Hafsah","Sawdah","Umm Salamah","Zaynab","Juwayriyah","Umm Habibah","Safiyyah","Maymunah","Asma bint Abu Bakr","Asma","Nusaybah","Rufaydah","Shifa","Sumayyah","Ruqayyah","Umm Kulthum","Umm Ayman","Khawlah","Umm Sulaym"],ta:["கதீஜா","ஆயிஷா","ஃபாத்திமா"],hi:["ख़दीजा","आइशा","फ़ातिमा"]};
+ const SAH={en:["Abu Bakr","Umar","Uthman","Ali","Bilal","Talhah","Zubayr","Abdur-Rahman ibn Awf","Sa'd ibn Abi Waqqas","Sa'd","Abu Ubaydah","Sa'eed ibn Zayd","Sa'id ibn Zayd","Khalid ibn al-Walid","Khalid ibn Al-Walid","Hamzah ibn Abdul Muttalib","Mus'ab ibn Umair","Mus'ab","Salman al-Farisi","Salman Al-Farisi","Salman","Abu Hurairah","Abu Hurayrah","Anas ibn Malik","Anas","Ibn Abbas","Ibn Umar","Ibn Mas'ud","Abdullah ibn Mas'ud","Mu'adh","Ammar","Zayd ibn Harithah","Usamah","Al-Hasan","Al-Husayn","Husayn","Abu Dharr","Khabbab","Yasir","Abu Ayyub","Ubayy ibn Ka'b","Sa'd ibn Mu'adh","Hudhayfah","Abu Musa","Amr ibn al-As","Ja'far","Abbas ibn Abdul Muttalib","Al-Abbas","Qasim ibn Muhammad","Abdullah ibn Muhammad","Ibrahim ibn Muhammad","Hasan ibn Ali","Husayn ibn Ali"],ta:["அபூபக்ர","உமர","உஸ்மான","அலீ","பிலால","காஸிம் இப்னு முஹம்மத்","அப்துல்லாஹ் இப்னு முஹம்மத்","இப்ராஹீம் இப்னு முஹம்மத்","ஹஸன் இப்னு அலீ","ஹுஸைன"],hi:["अबू बक्र","उमर","उस्मान","अली","बिलाल","क़ासिम बिन मुहम्मद","अब्दुल्लाह बिन मुहम्मद","इब्राहीम बिन मुहम्मद","हसन बिन अली","हुसैन"]};
+ const SAHF={en:["Khadijah","Khadija","Aishah","Aisha","A'ishah","Fatimah","Fatima","Hafsah","Sawdah","Umm Salamah","Zaynab","Juwayriyah","Umm Habibah","Safiyyah","Maymunah","Asma bint Abu Bakr","Asma","Nusaybah","Rufaydah","Shifa","Sumayyah","Ruqayyah","Umm Kulthum","Umm Ayman","Khawlah","Umm Sulaym"],ta:["கதீஜா","ஆயிஷா","ஃபாத்திமா","ஸவ்தா","ஹஃப்ஸா","உம்மு ஸலமா","ஸைனப","ஜுவைரிய்யா","உம்மு ஹபீபா","ஸஃபிய்யா","மைமூனா","ருகய்யா","உம்மு குல்ஸ"],hi:["ख़दीजा","आइशा","फ़ातिमा","सौदा","हफ़्सा","उम्मे सलमा","ज़ैनब","जुवैरिया","उम्मे हबीबा","सफ़िय्या","मैमूना","रुक़य्या","उम्मे कुलसूम"]};
  const NAMES={
   en:["Adam","Idris","Nuh","Hud","Salih","Ibrahim","Lut","Ismail","Ishaq","Yaqub","Yusuf","Ayyub","Shu'ayb","Musa","Harun","Dhul-Kifl","Dawud","Sulaiman","Ilyas","Al-Yasa","Yunus","Zakariya","Yahya","'Isa"],
   // Tamil stems: the name may carry case endings, so we match the stem and the rest of the word
@@ -1435,7 +1435,7 @@ window.HON=(function(){
  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
  const cache={};
  let LB=true;try{new RegExp("(?<!a)b","u")}catch(e){LB=false}
- const EX1=["Abu ","अबू ","ஷா ","शा ","sha' ","sha’ ","Insha ","In sha ","Masha ","Ma sha ","Jazak ","Subhan ","Fi sabil ","Fi sabeel "],EX0=["Abu ","ibn ","bint ","bin ","अबू ","Surah ","Surat ","Masjid ","Bab "];
+ const EX1=["Abu ","अबू ","ஷா ","शा ","sha' ","sha’ ","Insha ","In sha ","Masha ","Ma sha ","Jazak ","Subhan ","Fi sabil ","Fi sabeel "],EX0=["Abu ","ibn ","bint ","bin ","अबू ","Surah ","Surat ","Masjid ","Bab ","பின்த் ","இப்னு ","बिन्त ","बिन "];
  const mk=(pre,body,ex)=>{if(LB)return new RegExp(pre+body,"gu");const r=new RegExp("(^|[^\\p{L}\\p{M}'’-])"+body,"gu");r._ex=ex;return r};
  function rp(s,r,fn){if(!r._ex)return s.replace(r,w=>fn(w));return s.replace(r,function(m,pre){const off=arguments[arguments.length-2];const before=s.slice(0,off+pre.length);if(r._ex.some(x=>before.endsWith(x)))return m;return pre+fn(m.slice(pre.length))})}
  function rx(lang){
@@ -1443,12 +1443,13 @@ window.HON=(function(){
   const tail=lang=="ta"?"[\\p{L}\\p{M}]*":lang=="en"?"(?:['’]s)?":"";
   const names=NAMES[lang].map(esc).join("|");
   const sfx=lang=="en"?"(?:\\s+(?:(?:ibn|bin|bint|Ibn|Bint)\\s+(?:Abi\\s+|Abu\\s+|Al-|al-|Abdul\\s+)?[A-Z][\\w'’-]*|(?:As|Az|Al|Ash|At|Ad|An|al|as|az)-[A-Z][\\w'’-]*))*(?:['’]s)?":"";
-  const grp=(arr)=>mk(before0,"(?:"+arr.slice().sort((a,b)=>b.length-a.length).map(esc).join("|")+")"+(lang=="ta"?"[\\p{L}\\p{M}]*":sfx)+"(?![\\p{L}\\p{M}])",EX0);
+  const sfx2=lang=="ta"?"[\\p{L}\\p{M}]*(?:\\s+(?:பின்த்|இப்னுல்|இப்னு)\\s+(?:அபூ\\s*|அபீ\\s*)?[\\p{L}\\p{M}]+|\\s+அஸ்ஸஹ்ரா)?":lang=="hi"?"(?:\\s+(?:बिन्त|बिन)\\s+(?:अबू\\s+|अबी\\s+)?[\\p{L}\\p{M}-]+|\\s+अज़-ज़हरा)?":sfx;
+  const grp=(arr)=>mk(before0,"(?:"+arr.slice().sort((a,b)=>b.length-a.length).map(esc).join("|")+")"+sfx2+"(?![\\p{L}\\p{M}])",EX0);
   const before="(?<![\\p{L}\\p{M}'’-]|Abu |अबू |ஷா |शा |sha' |sha’ |Insha |In sha |Masha |Ma sha |Jazak |Subhan |Fi sabil |Fi sabeel )";
-  const before0="(?<![\\p{L}\\p{M}'’-]|Abu |ibn |bint |bin |अबू |Surah |Surat |Masjid |Bab )";
+  const before0="(?<![\\p{L}\\p{M}'’-]|Abu |ibn |bint |bin |अबू |Surah |Surat |Masjid |Bab |பின்த் |இப்னு |बिन्त |बिन )";
   cache[lang]={
-   prophet:mk(before,"(?:"+names+")"+tail+"(?![\\p{L}\\p{M}])",EX1),
-   muhammad:mk(before,esc(M[lang])+(lang=="ta"?"[\\p{L}\\p{M}]*":lang=="en"?"(?:['’]s)?":"")+"(?![\\p{L}\\p{M}])(?:\\s*ﷺ)?",EX1),
+   prophet:mk(before,"(?:"+names+")"+tail+"(?![\\p{L}\\p{M}])(?!\\s+(?:ibn|bin|இப்னு|बिन)\\s+(?:Muhammad|முஹம்மத்|मुहम्मद))",EX1),
+   muhammad:mk(before.replace("(?<![","(?<!ibn |bint |bin |பின்த் |இப்னு |बिन्त |बिन )(?<!["),esc(M[lang])+(lang=="ta"?"[\\p{L}\\p{M}]*":lang=="en"?"(?:['’]s)?":"")+"(?![\\p{L}\\p{M}])(?:\\s*ﷺ)?",EX1),
    ang:grp(ANG[lang]),wom:grp(WOM[lang]),sah:grp(SAH[lang]),sahf:grp(SAHF[lang]),
    allah:mk(before,esc(A[lang])+(lang=="ta"?"[\\p{L}\\p{M}]*":lang=="en"?"(?:['’]s)?":"")+"(?![\\p{L}\\p{M}])",EX1)};
   return cache[lang]}
